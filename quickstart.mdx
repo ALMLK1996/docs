@@ -1,0 +1,113 @@
+---
+title: "Get Started with Glimmer AI: Your First 5-Minute Setup"
+sidebarTitle: "Quickstart"
+description: "Download Glimmer AI, choose your first companion, grant the overlay permission, and have your first conversation in five minutes or less."
+---
+
+By the end of this guide you'll have Glimmer AI running on your Android device, a companion chosen and personalised to your preferences, and your first real conversation under your belt — all in five minutes or less. No account required, no cloud sign-in, no data leaving your phone.
+
+<Steps>
+  <Step title="Download and install Glimmer AI">
+    Choose the installation method that works best for you.
+
+    **Option A — Google Play Store (recommended)**
+
+    Open the Play Store on your Android device, search for **Glimmer AI**, and tap **Install**. The app is free to download.
+
+    **Option B — Build from source**
+
+    If you prefer to compile Glimmer yourself, clone the repository and build the debug APK with Gradle:
+
+    ```bash
+    git clone https://github.com/glimmer-ai/glimmer.git
+    ./gradlew assembleDebug && ./gradlew installDebug
+    ```
+
+    <Note>
+      Building from source requires Android Studio, JDK 17, and Android SDK 35. See the [Installation guide](/installation) for full prerequisites.
+    </Note>
+  </Step>
+
+  <Step title="Launch Glimmer and grant the overlay permission">
+    Open Glimmer AI from your app drawer. On first launch, Android will ask you to grant the **Draw over other apps** (system overlay) permission — this is how Glimmer floats above your other apps.
+
+    1. Tap **Grant permission** in the Glimmer prompt.
+    2. Android takes you to **Settings → Apps → Glimmer AI → Display over other apps**.
+    3. Toggle **Allow** and navigate back to Glimmer.
+
+    <Warning>
+      Without the overlay permission, Glimmer cannot display its floating companion bubble. The app will not function until this permission is granted.
+    </Warning>
+
+    Once you return to the app, you'll see the companion bubble appear on screen for the first time.
+  </Step>
+
+  <Step title="Choose your companion">
+    Glimmer presents you with all nine companions at setup. Take a moment to read each archetype — your choice shapes every conversation you'll have.
+
+    | Companion | Best for |
+    |---|---|
+    | **Nox** | Deep thinking, philosophy, measured advice |
+    | **Zuri** | Keeping things fun and light-hearted |
+    | **Pip** | Curiosity, learning, and exploration |
+    | **Kael** | Motivation, focus, and goal-setting |
+    | **Luna** | Emotional support and empathy |
+    | **Gaia** | Mindfulness, balance, and wellbeing |
+    | **Seraph** | Family-friendly, child-safe interactions |
+    | **Elder** | Nostalgia, reflection, and shared memory |
+    | **Dawa** | Health, fitness, and mental wellness |
+
+    Tap your chosen companion and then tap **Begin journey**. You can change your companion at any time in **Settings → Companion**.
+
+    <Tip>
+      Not sure who to pick? Start with **Luna** for a warm, supportive introduction or **Pip** for an energetic, exploratory experience. Both are great first companions.
+    </Tip>
+  </Step>
+
+  <Step title="Grant microphone access (optional)">
+    To talk to your companion hands-free, grant Glimmer access to your microphone.
+
+    - Tap **Enable voice** on the post-setup screen, or go to **Settings → Voice → Enable microphone**.
+    - When Android prompts you, tap **Allow only while using the app** for the most privacy-conscious setting.
+
+    Once enabled, you can trigger your companion with the wake word **"Hey Glimmer"** without touching the screen. If you prefer text-only interaction, skip this step — you can always enable it later.
+  </Step>
+
+  <Step title="Start your first conversation">
+    Your companion is floating on screen and ready. There are two ways to open a conversation:
+
+    - **Tap the bubble** — a chat drawer slides up from the bottom of the screen.
+    - **Say the wake word** — "Hey Glimmer" opens the voice interface hands-free (microphone permission required).
+
+    Try asking something simple to get a feel for your companion's personality:
+
+    ```
+    "What can you help me with today?"
+    ```
+
+    Watch the bubble change colour as your companion processes your message (White = Thinking) and responds (Gold = Happy). Every interaction is processed entirely on your device.
+
+    <Tip>
+      Long-press the companion bubble to access a quick-action ring with shortcuts for Notes, Focus mode, and Companion mood — no need to open the full chat drawer.
+    </Tip>
+  </Step>
+</Steps>
+
+## What's next
+
+Now that Glimmer is running, dive deeper into what your companion can do.
+
+<CardGroup cols={2}>
+  <Card title="Companions Overview" icon="users" href="/companions/overview">
+    Learn every companion's full personality profile, strengths, and interaction style.
+  </Card>
+  <Card title="Ambient Intelligence" icon="eye" href="/features/ambient-intelligence">
+    Discover how Glimmer reads your screen context and surfaces help automatically.
+  </Card>
+  <Card title="Digital Soul" icon="sparkles" href="/features/digital-soul">
+    Understand how your companion's memory and emotional state evolve over time.
+  </Card>
+  <Card title="Privacy Overview" icon="shield" href="/privacy/overview">
+    See exactly what data Glimmer stores, where it lives, and how to export or delete it.
+  </Card>
+</CardGroup>

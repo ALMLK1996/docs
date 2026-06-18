@@ -1,0 +1,121 @@
+---
+title: "Configure Glimmer's On-Device and Cloud AI Processing"
+sidebarTitle: "AI Tiers"
+description: "Switch between private on-device inference and opt-in cloud AI. Configure model selection, auto-escalation, offline mode, and cloud encryption settings."
+---
+
+Glimmer gives you direct control over where AI inference happens — keeping your data on your device by default, with the option to unlock cloud-enhanced capabilities only when you want them. Every inference decision is transparent and configurable from a single settings panel.
+
+## Tier 1: On-Device Only
+
+On-device inference means every prompt you send and every response you receive is processed entirely on your phone. Nothing leaves your device.
+
+<Steps>
+  <Step title="Open the processing mode selector">
+    Navigate to **Settings → AI → Processing Mode** and select **On-Device Only**.
+  </Step>
+  <Step title="Choose your model selection strategy">
+    Under **Model Selection**, pick one of two approaches:
+
+    - **Auto (default)** — Glimmer inspects your device's available RAM, CPU cores, and Android version, then picks the best bundled model automatically. This is the recommended setting for most users.
+    - **Manual** — You choose a specific model from the list of downloaded models. Useful if you want to pin a particular model for consistency or performance tuning.
+  </Step>
+  <Step title="(Optional) Select a lighter model for older devices">
+    If your device has limited RAM or shows sluggish responses, tap **Settings → AI → Manage Models**, then set your active model to **TinyLlama**. It delivers fast responses with a significantly smaller memory footprint.
+  </Step>
+</Steps>
+
+### How auto-detection works
+
+When **Auto** model selection is active, Glimmer evaluates three signals at startup:
+
+| Signal | What Glimmer checks |
+|---|---|
+| Available RAM | Free memory headroom after the OS and background apps |
+| CPU architecture | ARM64 vs. ARMv7 for GGUF quantization compatibility |
+| Android API level | Minimum API 28 required; higher versions unlock additional backends |
+
+Glimmer selects the heaviest model that fits comfortably within the available headroom, leaving a buffer for the rest of your apps.
+
+---
+
+## Tier 2: Cloud-Enhanced (Opt-In)
+
+Cloud-Enhanced mode routes complex or resource-intensive queries to Glimmer's servers, then returns the result to your device. Your query is end-to-end encrypted before it leaves your phone.
+
+<Warning>
+  Tier 2 requires an active internet connection and explicit opt-in consent. Glimmer will never send data to the cloud without your permission.
+</Warning>
+
+<Steps>
+  <Step title="Enable Cloud-Enhanced mode">
+    Go to **Settings → AI → Processing Mode** and select **Cloud-Enhanced**.
+
+    Glimmer will display a one-time consent screen summarising exactly what data is transmitted. Read it, then tap **I Agree** to continue.
+  </Step>
+  <Step title="Understand what gets transmitted">
+    When a query is routed to the cloud:
+
+    1. Your prompt is encrypted on-device with AES-256 before transmission.
+    2. The encrypted payload is sent to Glimmer's inference servers.
+    3. The response is returned encrypted and decrypted locally.
+    4. No prompt or response is retained on Glimmer's servers after the session ends.
+  </Step>
+  <Step title="Configure auto-escalation">
+    Auto-escalation lets Glimmer automatically promote a query to the cloud when it detects that the on-device model is likely to struggle (e.g., long documents, multi-step reasoning).
+
+    - **Enable**: **Settings → AI → Auto-Escalation → On**
+    - **Disable**: Keep it **Off** to always stay on-device unless you manually switch.
+  </Step>
+  <Step title="Require manual approval before each cloud query">
+    If you want fine-grained control, enable **Ask Before Sending** under **Settings → AI → Auto-Escalation**. Glimmer will pause and prompt you with a confirmation dialog — showing what will be sent — before every cloud request.
+  </Step>
+</Steps>
+
+---
+
+## Offline Mode
+
+Offline mode acts as a hard lock: it forces on-device inference and disables all cloud fallback paths, even if Cloud-Enhanced mode is otherwise enabled.
+
+To enable it, go to **Settings → AI → Offline Mode** and toggle it **On**.
+
+<CardGroup cols={3}>
+  <Card title="Traveling" icon="plane">
+    Avoid roaming charges or unreliable connections while keeping Glimmer fully functional.
+  </Card>
+  <Card title="Low-data environments" icon="signal-bars-slash">
+    Conserve your mobile data plan without sacrificing AI capability.
+  </Card>
+  <Card title="Maximum privacy" icon="shield-halved">
+    Guarantee that no query can reach the network, regardless of other settings.
+  </Card>
+</CardGroup>
+
+When Offline Mode is active, a padlock icon appears in Glimmer's status bar to confirm the lock is in effect.
+
+---
+
+## Model Management
+
+All downloaded models are visible and manageable from one place: **Settings → AI → Manage Models**.
+
+### View downloaded models
+
+The model list shows each model's name, size on disk, quantization level, and whether it is currently active.
+
+### Download additional models
+
+Tap **Download Models** to browse the Glimmer model catalogue. Each entry shows the required RAM and estimated inference speed for your device before you commit to the download.
+
+### Delete unused models
+
+To reclaim storage, tap the model you no longer need and select **Delete**. Your active model cannot be deleted until you switch to a different one.
+
+```
+Settings → AI → Manage Models → [Model name] → Delete
+```
+
+<Tip>
+  On low-end devices, **TinyLlama** provides fast responses with minimal RAM usage — typically under 600 MB — making it the best choice for phones with 2 GB or less of total memory.
+</Tip>

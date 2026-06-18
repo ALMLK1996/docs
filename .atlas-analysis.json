@@ -1,0 +1,117 @@
+{
+  "projectType": "saas",
+  "projectName": "Glimmer AI",
+  "projectDescription": "Glimmer is a privacy-first ambient AI companion for Android that lives above your apps — offering on-device intelligence, a customizable animated companion, and proactive assistance in 100+ languages.",
+  "theme": "almond",
+  "primaryColor": "#7d8c95",
+  "lightColor": "#394046",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guide",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Your Companion",
+            "pages": [
+              "companions/overview",
+              "companions/choosing",
+              "companions/customization"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/ambient-intelligence",
+              "features/ai-modes",
+              "features/voice-and-language",
+              "features/tasks-and-automation",
+              "features/digital-soul"
+            ]
+          },
+          {
+            "group": "Use Cases",
+            "pages": [
+              "use-cases/everyday-productivity",
+              "use-cases/health-and-wellbeing",
+              "use-cases/learning-and-language",
+              "use-cases/accessibility"
+            ]
+          },
+          {
+            "group": "Privacy & Security",
+            "pages": [
+              "privacy/overview",
+              "privacy/data-controls",
+              "privacy/user-rights"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Extend",
+        "groups": [
+          {
+            "group": "GlimmerSoul Format",
+            "pages": [
+              "souls/overview",
+              "souls/schema",
+              "souls/publishing"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "config/ai-tiers",
+              "config/permissions",
+              "config/appearance"
+            ]
+          },
+          {
+            "group": "Troubleshooting",
+            "pages": [
+              "support/faq",
+              "support/troubleshooting"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Animated AI companion overlay that floats above all apps with emotion-state color system",
+    "9 built-in companions (Nox, Zuri, Pip, Kael, Luna, Gaia, Seraph, Elder, Dawa) with distinct personalities",
+    "100% on-device AI inference using llama.cpp, MLC-LLM, and ONNX — no data leaves your device",
+    "Optional opt-in cloud-enhanced Tier 2 AI with end-to-end encryption",
+    "Proactive ambient intelligence responding to calendar, battery, app context, and mood",
+    "Natural language task execution: alarms, SMS, calendar, photo dedup, malware scan",
+    "Digital Soul (.soul.json) — portable, exportable personality profile",
+    "Open GlimmerSoul format for community-built companions",
+    "100+ language support including dialect preservation",
+    "Heritage Keeper: life story recording and family archive",
+    "Compassion Layer: pre-anger filter, gratitude prompts, bridge mode",
+    "Built-in malware scanning (ClamAV) and privacy auditing",
+    "Zero telemetry by default; GDPR/CCPA/LGPD compliant",
+    "Runs on devices with as little as 0.8 GB RAM"
+  ],
+  "publicApiSurface": [
+    "GlimmerSoul JSON format (CC0 open standard) — personality, skills, avatar, emotion colors, multilingual responses",
+    "Digital Soul export/import (.soul.json)",
+    "Companion selection: Nox, Zuri, Pip, Kael, Luna, Gaia, Seraph, Elder, Dawa",
+    "AI Tier selection: Tier 1 (on-device) / Tier 2 (cloud opt-in)",
+    "Four-Tier Consent System: Essential → Optional → Advanced → Experimental",
+    "Privacy Center, Transparency Center, Security Center, Consent Log, Data Deletion",
+    "Ambient Intelligence triggers: calendar, battery, app context, typing rhythm, time-of-day, mood",
+    "Natural language commands: set alarm, send SMS, create calendar event, scan for malware, deduplicate photos",
+    "Heritage Keeper: voice recording, life story archive, family inheritance export",
+    "13 Soul personality types: Multilingual, Mindfulness, Developer, Education, Gaming, Creative, Fitness, Elder, Child, Earth, Health, Safety, Refugee"
+  ]
+}

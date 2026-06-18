@@ -1,0 +1,132 @@
+---
+title: "Automate Daily Tasks with Glimmer's Natural Language Commands"
+sidebarTitle: "Tasks & Automation"
+description: "Ask Glimmer in plain language to set alarms, send SMS, manage your calendar, scan for malware, or deduplicate photos — all processed on your device."
+---
+
+You don't need to learn special syntax, memorize shortcuts, or navigate nested menus. Just tell Glimmer what you want done — in your own words — and it handles the rest. Every task Glimmer executes runs on your device, using your existing apps and system capabilities, with no data sent to external servers.
+
+## Available Task Categories
+
+### 🔔 Alarms & Timers
+
+Set alarms, countdowns, and reminders exactly when you need them.
+
+> "Set an alarm for 7am tomorrow"
+> "Remind me to call Ahmed in 2 hours"
+> "Set a 20-minute timer"
+> "Wake me up at 6:30 on weekdays"
+
+Glimmer creates alarms directly through the Android system alarm API, so they appear in your existing clock app and fire even if Glimmer is closed.
+
+### 💬 Messaging
+
+Send texts naturally, using the names from your contacts.
+
+> "Send a text to Mom saying I'll be late"
+> "Message Priya: running 10 minutes behind"
+
+Glimmer composes and sends the message through your **default SMS app**, so the message appears in your existing conversation thread just like any other text you've sent.
+
+### 📅 Calendar
+
+Create events, query your schedule, and manage your time — all in conversation.
+
+> "Add a meeting with Sara on Friday at 3pm"
+> "What do I have scheduled this week?"
+> "Move my 2pm call to 4pm"
+> "Block out tomorrow morning for deep work"
+
+Glimmer reads and writes to your Android calendar. Changes show up immediately in Google Calendar, Samsung Calendar, or whichever calendar app you use.
+
+### 🖼️ Photo Management
+
+Find and clean up duplicate photos without handing your library to a cloud service.
+
+> "Find and remove duplicate photos"
+> "Show me all near-duplicate screenshots from last month"
+
+Glimmer uses **pHash perceptual hashing** — a technique that compares image fingerprints rather than pixel-by-pixel data — to identify duplicates and near-duplicates entirely on your device. No photos are uploaded or analyzed externally.
+
+<Accordion title="How perceptual hashing works">
+  pHash converts each image into a compact numeric fingerprint that captures its visual structure. Two images with the same fingerprint (or very similar ones) are likely duplicates even if they differ in file size, compression, or minor edits. Glimmer computes all fingerprints locally and never transmits image data.
+</Accordion>
+
+### 🔐 Security & Privacy
+
+Run security checks and privacy audits without trusting a third-party scanner.
+
+> "Scan my device for malware"
+> "Check which apps have unusual permissions"
+> "Run a privacy audit"
+
+**Malware scanning** uses an embedded [ClamAV](https://www.clamav.net/) engine with locally stored signature databases. No files are sent to a scan server. You can update signatures manually under **Settings → Security → Update Signatures**.
+
+**Permission auditing** inspects every installed app's declared permissions and flags outliers — apps that hold sensitive permissions (location, microphone, camera, contacts) without an obvious reason. Glimmer shows a ranked list of apps by privacy risk score.
+
+**Privacy audit** combines permission analysis, network activity history, and background process data into a single report with actionable recommendations.
+
+### 📱 Device Management
+
+Understand and manage your device's health in plain language.
+
+> "Show my battery health"
+> "What's using the most storage?"
+> "Which apps are draining my battery?"
+> "How much RAM is available?"
+
+These queries pull from Android's system APIs and present the data in a readable summary. No third-party services are involved.
+
+## Permissions Required
+
+Glimmer requests only the permissions each task category needs — nothing more. You can review and revoke any permission at any time in **Android Settings → Apps → Glimmer → Permissions**.
+
+| Task category | Permission required |
+|---|---|
+| Alarms & timers | `SCHEDULE_EXACT_ALARM` |
+| SMS | `SEND_SMS`, `READ_SMS` |
+| Calendar | `READ_CALENDAR`, `WRITE_CALENDAR` |
+| Photos | `READ_MEDIA_IMAGES` |
+| Malware scan | No extra permissions required |
+| Permission audit | No extra permissions required |
+| Battery & device info | No extra permissions required |
+
+<Tip>
+  If Glimmer asks for a permission you're not comfortable granting, you can decline and still use all other task categories. Glimmer will let you know which specific tasks are unavailable and why.
+</Tip>
+
+## Automation Routines
+
+A routine chains multiple tasks together and runs them on a schedule or trigger. Create one with a natural language description:
+
+> "Every weekday at 7am, tell me my schedule for the day, check the weather, and remind me to take my vitamins."
+
+Glimmer turns this into a named routine you can review, edit, and toggle at any time under **Settings → Automation → My Routines**.
+
+### Creating a Morning Briefing Routine
+
+<Steps>
+  <Step title="Open Glimmer and describe your routine">
+    Type or say: *"Create a morning briefing routine for 7am every weekday."*
+  </Step>
+  <Step title="Customize the components">
+    Glimmer will ask which elements to include — calendar summary, weather, task list, news digest. Toggle each on or off.
+  </Step>
+  <Step title="Set the trigger">
+    Choose a fixed time, a location trigger (e.g., "when I arrive at work"), or a system event (e.g., "when I first unlock my phone").
+  </Step>
+  <Step title="Review and save">
+    Glimmer shows a plain-language summary of the routine. Tap **Save** to activate it.
+  </Step>
+  <Step title="Edit any time">
+    Find your routine under **Settings → Automation → My Routines** to pause, edit, or delete it.
+  </Step>
+</Steps>
+
+## Advanced Automation with Shizuku
+
+<Note>
+  Advanced automation tasks — such as silencing specific apps, reordering home screen icons, or automating actions inside other apps — use **Shizuku IPC** for elevated inter-process communication. Shizuku works through ADB authorization (developer mode) and does **not** require root access — it is specifically designed as a no-root path to privileged system features. Most users will not need this. Standard task categories work without Shizuku on any unmodified Android device.
+</Note>
+
+If you have Shizuku set up, enable it in **Settings → Automation → Advanced → Enable Shizuku Integration**. Glimmer will verify the Shizuku connection and unlock additional automation capabilities in the routine builder.

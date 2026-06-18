@@ -1,0 +1,90 @@
+---
+title: "Glimmer AI Frequently Asked Questions: Setup and Privacy"
+sidebarTitle: "FAQ"
+description: "Answers to common questions about Glimmer AI — covering setup, privacy, AI modes, companions, voice commands, and device compatibility."
+---
+
+Find quick answers to the most common questions about Glimmer AI below. Questions are grouped by topic — jump to the section that matches what you're looking for.
+
+---
+
+## Getting Started
+
+<Accordion title="Does Glimmer work without an internet connection?">
+  Yes. Tier 1 (On-Device Only) is fully offline — all AI inference runs locally on your phone with no network required. Tier 2 (Cloud-Enhanced) requires an active internet connection, but it is strictly opt-in. Glimmer defaults to on-device mode and never connects to the internet without your explicit consent.
+</Accordion>
+
+<Accordion title="What Android version do I need?">
+  Glimmer requires **Android 9.0 (API level 28)** or higher. Most phones manufactured from 2018 onwards meet this requirement. You can check your Android version at **Android Settings → About Phone → Android Version**.
+</Accordion>
+
+<Accordion title="Is Glimmer free?">
+  Yes. Glimmer is open source under the **AGPL-3.0 licence** and the core app is entirely free to download and use. The source code is available on [GitHub](https://github.com/ALMLK1996/Glimmer-Assistant-).
+</Accordion>
+
+---
+
+## Privacy & Data
+
+<Accordion title="Does Glimmer read my messages?">
+  No. Glimmer can send SMS messages on your behalf if you grant the `SEND_SMS` permission and explicitly ask it to — but it never reads your messages without the `READ_SMS` permission being granted first and the SMS context feature being enabled. You are always in control of which permissions are active.
+</Accordion>
+
+<Accordion title="Can Glimmer hear me all the time?">
+  No. Voice activation is fully opt-in. The microphone is never open passively — you must either tap the companion or speak a deliberate wake word to activate voice input. Glimmer processes audio in real time using Whisper.cpp and never stores recordings. Once a voice session ends, the audio is discarded immediately.
+</Accordion>
+
+<Accordion title="Where is my data stored?">
+  Everything Glimmer knows about you — your preferences, conversation context, and Digital Soul data — is stored **on your device only**, encrypted with AES-256. Nothing is synced to a cloud service or third-party server automatically. If you use Tier 2 (Cloud-Enhanced), queries are encrypted before transmission and not retained after the session.
+</Accordion>
+
+<Accordion title="Can I delete all my data?">
+  Yes. Go to **Settings → Privacy Center → Delete All Data** to permanently erase everything Glimmer holds about you — including your Digital Soul, conversation history, preferences, and downloaded models. Deletion is completed within **30 days** and is irreversible.
+</Accordion>
+
+---
+
+## Companions & Customization
+
+<Accordion title="Can I switch companions?">
+  Yes, at any time. Go to **Settings → Companion → Change** and select a new companion from the list. The switch takes effect immediately.
+</Accordion>
+
+<Accordion title="Do I lose my settings when I switch companions?">
+  No. Your **Digital Soul** carries all your preferences, learned habits, and contextual memory across companions. When you switch, only the companion's personality, voice, and appearance change — your underlying settings and data remain intact.
+</Accordion>
+
+<Accordion title="Can I build my own companion?">
+  Yes. Glimmer uses the open **GlimmerSoul format** for companion definitions. You can create a custom companion by authoring a `.soul.json` file following the GlimmerSoul 1.0 schema. See the [GlimmerSoul format documentation](/souls/overview) for the full specification, schema reference, and example files.
+</Accordion>
+
+---
+
+## Performance
+
+<Accordion title="Glimmer is slow on my phone">
+  Start by switching to a lighter model: go to **Settings → AI → Manage Models** and select **TinyLlama** as your active model. TinyLlama is optimised for low-RAM devices and typically responds much faster on older hardware.
+
+  Also check your device's available RAM — Glimmer needs at least **0.8 GB free** to run smoothly. Close background apps if memory is tight.
+</Accordion>
+
+<Accordion title="Glimmer uses too much battery">
+  Two settings have the biggest impact on battery consumption:
+
+  1. **Reduce proactivity** — Go to **Settings → Intelligence → Proactivity Level** and lower it to **Medium** or **Low**. This reduces how often Glimmer wakes up to check for contextual updates.
+  2. **Slow down animations** — Go to **Settings → Appearance → Animation Speed** and set it to **Slow** or disable auto-hide cycling.
+
+  You can also enable **Settings → General → Battery Saver Mode**, which applies both of the above automatically when your battery drops below a configurable threshold.
+</Accordion>
+
+---
+
+## Voice & Language
+
+<Accordion title="Which languages does Glimmer support?">
+  Glimmer supports **100+ languages** through its Whisper.cpp voice backend. Set your preferred language at **Settings → Language**. The on-device model automatically adjusts to the selected language for both voice recognition and text responses.
+</Accordion>
+
+<Accordion title="Can Glimmer understand my dialect?">
+  Yes. The **Heritage Keeper** companion includes a dialect training feature that lets you record sample phrases to improve recognition accuracy for regional accents and dialects. Access it at **Settings → Voice → Dialect Training** when Heritage Keeper is active.
+</Accordion>

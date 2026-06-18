@@ -1,0 +1,95 @@
+---
+title: "Ambient Intelligence: Glimmer Knows Your Context"
+sidebarTitle: "Ambient Intelligence"
+description: "Glimmer's ambient intelligence proactively responds to your calendar, battery, app context, typing patterns, and mood — without you having to ask."
+---
+
+Glimmer works best when you don't have to think about it. Instead of waiting for you to ask a question, Glimmer continuously watches a set of on-device signals — your calendar, battery level, active app, time of day, typing rhythm, and conversation tone — and responds proactively the moment something relevant happens. You stay in flow; Glimmer handles the rest.
+
+## Context Signals Glimmer Uses
+
+<CardGroup cols={2}>
+  <Card title="Calendar & Schedule" icon="calendar">
+    Glimmer reads your upcoming events so it can warn you about upcoming meetings, suggest prep time, or surface agenda details before you need to ask.
+  </Card>
+  <Card title="Battery Level" icon="battery-half">
+    When your battery drops below configurable thresholds, Glimmer can automatically suggest or enable battery-saver mode so you never get caught off guard.
+  </Card>
+  <Card title="Current App Context" icon="mobile-screen">
+    Glimmer notices which app is in the foreground. Writing an email? It can offer phrasing help. Watching a video? It stays quiet. Context shapes every response.
+  </Card>
+  <Card title="Time of Day" icon="clock">
+    Glimmer adjusts its tone and suggestions to match your day — calm morning briefings, midday focus reminders, and wind-down prompts in the evening.
+  </Card>
+  <Card title="Typing Rhythm & Patterns" icon="keyboard">
+    Fast, erratic typing often signals stress or urgency. Glimmer picks up on these patterns and can gently check in or adjust its behavior to match your pace.
+  </Card>
+  <Card title="Mood Detection" icon="face-smile">
+    By analyzing the tone of your recent messages and replies, Glimmer infers your emotional state and tailors its responses — supportive when you're struggling, energetic when you're on a roll.
+  </Card>
+</CardGroup>
+
+## Examples of Proactive Responses
+
+Here's what ambient intelligence looks like in practice. Glimmer surfaces these nudges as soft notifications or in-chat messages — never as interruptions you can't dismiss.
+
+<AccordionGroup>
+  <Accordion title="Meeting approaching">
+    > "You have a meeting in 15 minutes — want me to silence notifications?"
+
+    Glimmer cross-references your calendar and current notification settings, then offers to handle the switch for you with a single tap.
+  </Accordion>
+  <Accordion title="Low battery">
+    > "Battery is at 12% — enabling battery-saver mode for you."
+
+    If you've granted the permission, Glimmer can act immediately. Otherwise, it surfaces a one-tap shortcut to the system setting.
+  </Accordion>
+  <Accordion title="Stress detection">
+    > "You've been typing fast and seem stressed — take a breath?"
+
+    Glimmer combines typing cadence and conversation tone signals before surfacing this nudge. It only appears when multiple signals agree.
+  </Accordion>
+  <Accordion title="Morning briefing">
+    > "Good morning! You have 3 tasks due today."
+
+    At your configured wake time, Glimmer checks your calendar, task list, and any pending reminders, then delivers a concise summary without you lifting a finger.
+  </Accordion>
+</AccordionGroup>
+
+## Tuning Your Proactivity Level
+
+You control exactly how often Glimmer speaks up. Head to **Settings → Intelligence → Proactivity Level** and choose the setting that fits your style.
+
+| Level | Behavior |
+|---|---|
+| **Quiet** | Glimmer only interjects for high-urgency signals (very low battery, meeting in under 5 minutes) |
+| **Balanced** *(default)* | Glimmer surfaces a moderate number of suggestions throughout the day |
+| **Attentive** | Glimmer checks in frequently based on all available signals |
+| **Off** | All proactive nudges are disabled; Glimmer responds only when you initiate |
+
+<Tip>
+  Start with **Balanced** for a week. If you find the nudges helpful, bump it to **Attentive**. If they feel intrusive, drop to **Quiet**. You can change this setting at any time with no data loss.
+</Tip>
+
+## Enabling or Disabling Specific Triggers
+
+You don't have to accept ambient intelligence as an all-or-nothing feature. Every signal category has its own toggle inside **Settings → Intelligence → Triggers**.
+
+| Trigger | Toggle path | Default |
+|---|---|---|
+| Calendar & schedule | Settings → Intelligence → Triggers → Calendar | Enabled |
+| Battery alerts | Settings → Intelligence → Triggers → Battery | Enabled |
+| App context awareness | Settings → Intelligence → Triggers → App Context | Enabled |
+| Time-of-day adaptation | Settings → Intelligence → Triggers → Time of Day | Enabled |
+| Typing rhythm detection | Settings → Intelligence → Triggers → Typing Rhythm | Enabled |
+| Mood detection | Settings → Intelligence → Triggers → Mood | Disabled by default |
+
+<Note>
+  Mood detection is disabled by default because it involves deeper inference from your conversation tone. Enable it only if you're comfortable with Glimmer analyzing the emotional content of your messages — all analysis still happens entirely on your device.
+</Note>
+
+## Privacy: Everything Stays On Your Device
+
+Every signal Glimmer reads — your calendar entries, battery state, app focus, typing cadence, and conversation tone — is analyzed locally using on-device models. **No context data is ever transmitted to a server, logged remotely, or shared with any third party.** When you close the app, transient signals like typing rhythm are discarded immediately. Persistent signals like calendar summaries are stored only in your encrypted local app data.
+
+You can verify this at any time by enabling **Settings → Privacy → Network Activity Monitor**, which shows a real-time log of all outbound connections (there should be none while ambient intelligence is running).

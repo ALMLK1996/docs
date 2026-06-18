@@ -1,0 +1,118 @@
+---
+title: "Voice Commands and Language Support in Glimmer"
+sidebarTitle: "Voice & Language"
+description: "Speak to Glimmer in 100+ languages with on-device recognition powered by Whisper.cpp. Recordings are never stored, and dialect preservation is built in."
+---
+
+You can speak to Glimmer just as naturally as you type. Glimmer's voice layer is built on [Whisper.cpp](https://github.com/ggerganov/whisper.cpp) — a fully on-device speech recognition engine that transcribes your voice in real time, never stores a recording, and supports over 100 languages out of the box. Whether you want to set an alarm hands-free, switch languages mid-conversation, or preserve the dialect your grandmother speaks, voice in Glimmer is designed to work the way you do.
+
+## Voice Commands
+
+### Getting Started
+
+Enable voice input by going to **Settings → Voice → Enable Microphone** and granting the microphone permission when prompted. Glimmer will immediately run a short calibration to optimize recognition for your voice and environment.
+
+### Wake Word Activation
+
+You don't have to unlock your phone to talk to Glimmer. Configure a custom wake word — or use the default "Hey Glimmer" — under **Settings → Voice → Wake Word**. When Glimmer detects the wake word, it activates the microphone, listens for your command, and then immediately closes the audio stream.
+
+<Note>
+  Wake word detection runs entirely on-device using a lightweight keyword-spotting model. The audio stream is **never continuously recorded** — only the brief window after the wake word is captured, and even that is discarded immediately after transcription.
+</Note>
+
+### How Voice Recognition Works
+
+Glimmer uses **Whisper.cpp** — a C++ port of OpenAI's Whisper model — running locally on your device. Every spoken word is:
+
+1. Captured in a short audio buffer
+2. Transcribed immediately on-device by Whisper.cpp
+3. Passed to Glimmer as plain text
+4. **The audio buffer is then permanently discarded** — no recording is ever saved, uploaded, or cached
+
+### Example Voice Commands
+
+| Say this | What Glimmer does |
+|---|---|
+| "Set an alarm for 7am tomorrow" | Creates a system alarm via the Alarms & Timers API |
+| "Send a text to Ahmed saying I'm on my way" | Drafts and sends an SMS via your default messaging app |
+| "What's on my calendar today?" | Reads out your scheduled events for the day |
+| "Open Spotify" | Launches the app by name |
+| "Start a 25-minute focus timer" | Sets a countdown timer with a completion notification |
+| "Remind me to take my medication at 8pm" | Creates a recurring reminder |
+
+### Enabling and Disabling Voice
+
+Voice is fully optional. All of Glimmer's features are available via text. To disable voice at any time, go to **Settings → Voice → Enable Microphone** and toggle it off. Glimmer will immediately release the microphone permission.
+
+## Language Support
+
+### 100+ Languages, Auto-Detected
+
+Glimmer's on-device Whisper model supports over 100 languages. By default, Glimmer automatically detects the language you're speaking or typing and responds in kind — no configuration needed.
+
+Languages include (but are not limited to): English, Spanish, French, Arabic, Hindi, Mandarin Chinese, Swahili, Yoruba, Bengali, Portuguese, Russian, Japanese, Korean, Tagalog, Hausa, Amharic, and many more.
+
+### Setting Your Primary Language
+
+If you prefer a fixed language rather than auto-detection, set it explicitly:
+
+1. Go to **Settings → Language → Primary Language**
+2. Search for or scroll to your language
+3. Tap to confirm — Glimmer will use this language for all responses going forward
+
+### Multilingual Mode
+
+If you regularly switch between languages mid-conversation — for example, mixing English and Spanish, or Hindi and English — enable **Multilingual Mode** under **Settings → Language → Multilingual Mode**.
+
+With Multilingual Mode on:
+
+- Glimmer detects each message's language independently
+- Responses mirror the language of your most recent input
+- You can switch seamlessly without any command or toggle
+- Whisper.cpp handles mid-sentence code-switching for supported language pairs
+
+<Tip>
+  Multilingual Mode works best when your two languages are in Whisper's high-accuracy tier (English, Spanish, French, German, Chinese, Japanese, Korean, Portuguese, Italian, Russian, and Dutch). For other language pairs, accuracy may vary — check **Settings → Language → Recognition Quality** for your specific combination.
+</Tip>
+
+## Dialect Preservation
+
+### Training Glimmer for Your Dialect
+
+Standard speech recognition models are typically trained on a narrow slice of how a language is actually spoken. Glimmer's dialect mode lets you teach it the way *you* speak — including regional accents, local vocabulary, and pronunciation patterns that generic models miss.
+
+Enable dialect training under **Settings → Language → Dialect Mode → Enable**, then complete the short guided training session (about 5 minutes). Glimmer saves your dialect profile locally and uses it to fine-tune transcription in real time.
+
+### Heritage Keeper
+
+Heritage Keeper is a special sub-feature of dialect mode designed for preserving endangered dialects, regional languages, and family speech patterns.
+
+With Heritage Keeper, you can:
+
+- **Record voice memories** — capture conversations, stories, and spoken language in your dialect
+- **Build a dialect profile** — the more you record, the better Glimmer understands your specific speech patterns
+- **Preserve family history** — recordings are stored encrypted on your device and can be exported as part of your Digital Soul
+
+<Accordion title="Enabling Heritage Keeper">
+  1. Go to **Settings → Language → Dialect Mode**
+  2. Toggle **Dialect Mode** on
+  3. Tap **Heritage Keeper → Enable**
+  4. Follow the guided setup to record your first voice memory session
+  5. Optionally, invite family members to contribute recordings via the **Add Voices** option
+</Accordion>
+
+Heritage Keeper recordings are stored as encrypted audio in your local app data and are included when you export your [Digital Soul](/features/digital-soul). They are **never uploaded automatically**.
+
+## Accessibility
+
+Glimmer's voice features are designed to expand what's possible, not to gate-keep what already works.
+
+- **Voice is fully opt-in** — every feature in Glimmer is available via text input
+- **No voice required** — you never need to speak to use the app
+- **Screen reader compatible** — Glimmer's UI is fully compatible with Android's TalkBack screen reader
+- **High-contrast and large-text modes** — available under **Settings → Accessibility**
+- **Slow speech support** — Whisper.cpp handles deliberate, spaced speech; you don't need to rush your words
+
+<Note>
+  If you use a communication device or prefer to type, all voice command examples throughout this documentation work identically when typed into the Glimmer chat input.
+</Note>

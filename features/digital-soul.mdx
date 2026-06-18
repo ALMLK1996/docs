@@ -1,0 +1,157 @@
+---
+title: "Your Digital Soul: Portable Companion Memory in Glimmer"
+sidebarTitle: "Digital Soul"
+description: "Your companion's personality, memories, and dialect live in an AES-256 encrypted .soul.json file you can back up, transfer, or hand to family members."
+---
+
+Your Glimmer companion isn't generic. Over time, it learns how you communicate, what you care about, how much humor you like, and how you prefer to be supported. The **Digital Soul** is the file that holds all of that — a portable, encrypted snapshot of your companion's identity and your shared history. Export it to back it up, transfer it to a new phone, or hand it to a future version of Glimmer years from now. Your companion travels with you.
+
+## What the Digital Soul Contains
+
+<CardGroup cols={2}>
+  <Card title="Personality Settings" icon="sliders">
+    Energy, humor, verbosity, and proactivity parameters that define how your companion communicates and behaves.
+  </Card>
+  <Card title="Learned Behaviors" icon="brain">
+    Conversation preferences and patterns Glimmer has inferred over time — how you like to be reminded, what topics you engage with most, and your preferred response length.
+  </Card>
+  <Card title="Custom Personality Tuning" icon="paintbrush">
+    Any manual adjustments you've made via the Personality Tuner, including persona name, avatar, and bespoke trait values.
+  </Card>
+  <Card title="Language & Dialect Settings" icon="language">
+    Your primary language, multilingual mode preferences, and any dialect profile you've built — including Heritage Keeper recordings if enabled.
+  </Card>
+  <Card title="Heritage Keeper Recordings" icon="microphone">
+    Encrypted voice memories and dialect patterns recorded via Heritage Keeper, included optionally when you export your Soul.
+  </Card>
+  <Card title="Consent Preferences" icon="shield-check">
+    Your privacy settings, feature opt-ins and opt-outs, and data handling preferences — so your new device respects the same boundaries as your old one.
+  </Card>
+</CardGroup>
+
+## Exporting Your Soul
+
+Your Soul is saved as a single file — `glimmer.soul.json` — encrypted with AES-256 before it ever touches your storage. Export it any time to create a backup or prepare for a device transfer.
+
+<Steps>
+  <Step title="Open Settings">
+    Tap the **⚙️** icon in the top-right corner of the Glimmer home screen.
+  </Step>
+  <Step title="Navigate to Digital Soul">
+    Go to **Digital Soul → Export**.
+  </Step>
+  <Step title="Set an export passphrase">
+    Enter a passphrase to encrypt your Soul file. This passphrase is not stored by Glimmer — if you lose it, you cannot decrypt the file. Store it somewhere safe.
+  </Step>
+  <Step title="Choose export destination">
+    Select **Downloads folder** to save locally, or tap **Share** to send it directly to a cloud drive, email, or another app.
+  </Step>
+  <Step title="Confirm export">
+    Glimmer confirms the export with a checksum so you can verify the file's integrity later. The file is saved as `glimmer.soul.json`.
+  </Step>
+</Steps>
+
+<Warning>
+  Your export passphrase is known only to you. Glimmer does not store it, cannot recover it, and cannot decrypt your Soul file without it. Write it down and keep it somewhere secure — a password manager works well.
+</Warning>
+
+## Importing a Soul
+
+Importing a Soul loads your companion's full identity onto a new device or restores from a backup. The import process works across devices, Android versions, and future Glimmer releases.
+
+<Steps>
+  <Step title="Open Settings on your new device">
+    Install Glimmer on your new device, then tap **⚙️ → Digital Soul → Import**.
+  </Step>
+  <Step title="Locate your Soul file">
+    Tap **Browse** and navigate to your `glimmer.soul.json` file — in your Downloads folder, a cloud drive, or wherever you saved it.
+  </Step>
+  <Step title="Enter your passphrase">
+    Type the passphrase you used when exporting. Glimmer will decrypt and validate the file.
+  </Step>
+  <Step title="Review what will be imported">
+    Glimmer shows a summary of what the Soul contains — personality settings, language config, Heritage Keeper recordings, and consent preferences. Deselect any components you don't want to import.
+  </Step>
+  <Step title="Complete the import">
+    Tap **Import Soul**. Glimmer restarts and loads your companion's identity. Your companion greets you as if no time has passed.
+  </Step>
+</Steps>
+
+<Tip>
+  If you're migrating from an old device that still works, export your Soul there before you wipe it. Then import on the new device. Your companion's full personality, dialect training, and Heritage Keeper recordings will transfer completely.
+</Tip>
+
+## Soul File Format
+
+Your `glimmer.soul.json` file follows a versioned schema so that future Glimmer releases can always read files created today. Here's the top-level structure:
+
+```json
+{
+  "version": "1.0",
+  "companion": "luna",
+  "personality": {
+    "energy": 0.6,
+    "humor": 0.4,
+    "verbosity": 0.5,
+    "proactivity": 0.7
+  },
+  "language": "en",
+  "soul_type": "mindfulness",
+  "created_at": "2026-01-01T00:00:00Z"
+}
+```
+
+| Field | Description |
+|---|---|
+| `version` | Soul format schema version — used for forward compatibility |
+| `companion` | The name of your companion persona |
+| `personality` | Float values (0.0–1.0) for each tunable personality trait |
+| `language` | BCP 47 language tag for your primary language |
+| `soul_type` | The companion archetype that shapes response style |
+| `created_at` | ISO 8601 timestamp of when this Soul was first created |
+
+For the complete field reference, including nested objects for dialect profiles, Heritage Keeper metadata, and consent flags, see the [GlimmerSoul format specification](/souls/overview).
+
+## Heritage Keeper: Your Living Archive
+
+Heritage Keeper transforms your Digital Soul into something larger than a settings file — a **Living Archive** of your language, your voice, and your family's history.
+
+<Accordion title="What Heritage Keeper stores">
+  - Encrypted voice recordings you've made during Heritage Keeper sessions
+  - Dialect fingerprints built from those recordings
+  - Speaker profiles for family members who've contributed recordings
+  - Session notes and memory annotations you've attached to recordings
+  - A timeline of your dialect's evolution as Glimmer learns it over time
+</Accordion>
+
+<Accordion title="Recording voice memories">
+  Open **Settings → Language → Dialect Mode → Heritage Keeper → Record Memory**. Glimmer prompts you to speak — tell a story, recite a proverb, or simply have a conversation. Each session strengthens your dialect profile and adds an encrypted audio file to your Living Archive.
+
+  You can annotate each recording with a title, date, and notes so the archive is meaningful to family members who inherit it.
+</Accordion>
+
+<Accordion title="Exporting as a Living Archive for family inheritance">
+  When you're ready to share your archive with family, export it as a **Living Archive package**:
+
+  1. Go to **Settings → Language → Dialect Mode → Heritage Keeper → Export Living Archive**
+  2. Choose which recordings to include
+  3. Set a family passphrase (different from your Soul passphrase — choose something the family will remember)
+  4. Export as `glimmer.living-archive.zip`
+
+  The recipient imports it on their own Glimmer installation via **Digital Soul → Import Living Archive**. They can listen to recordings, explore the dialect timeline, and optionally let Glimmer learn from the archive to honor the dialect in its own responses.
+</Accordion>
+
+<Tip>
+  Heritage Keeper is especially valuable for speakers of endangered or minority languages. Consider recording your dialect even if you're not planning to transfer your Soul right now — the Living Archive grows richer over time, and future family members will thank you.
+</Tip>
+
+## Privacy
+
+Your Soul is yours alone.
+
+- **AES-256 encryption** — every Soul file is encrypted before it's written to storage; the plaintext never exists on disk
+- **Never auto-synced** — Glimmer does not back up your Soul to any cloud service automatically; every export is an explicit action you take
+- **You control all sharing** — the file only goes where you send it; Glimmer has no visibility into what you do with it after export
+- **Passphrase known only to you** — Glimmer's servers do not hold your passphrase or any key material; there is no account recovery path that could expose your Soul
+
+For the full GlimmerSoul format specification, including the complete schema, versioning policy, and interoperability guarantees, see [GlimmerSoul Format Overview](/souls/overview).

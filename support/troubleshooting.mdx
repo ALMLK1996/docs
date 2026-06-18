@@ -1,0 +1,161 @@
+---
+title: "Troubleshoot Common Glimmer AI Problems Step by Step"
+sidebarTitle: "Troubleshooting"
+description: "Resolve companion, voice, battery, and permission issues in Glimmer AI with step-by-step diagnostic checklists and targeted fixes for each problem."
+---
+
+Most Glimmer issues have a quick fix. Before diving into a specific problem, run through the checklist below — it resolves the majority of reported issues in under a minute.
+
+---
+
+## Quick Diagnostics Checklist
+
+Check each item before investigating further:
+
+- **Overlay permission granted?** The companion cannot appear without it. Verify at **Android Settings → Apps → Glimmer → Display over other apps**.
+- **App running in the background?** Android battery optimisation can kill Glimmer. Check **Android Settings → Apps → Glimmer → Battery → Unrestricted**.
+- **At least 0.8 GB of RAM free?** Glimmer needs headroom to run the on-device model. Close background apps if memory is tight.
+- **Android 9.0 (API 28) or higher?** Glimmer will not install or run on earlier versions. Check at **Android Settings → About Phone → Android Version**.
+
+---
+
+## Common Issues
+
+<Accordion title="Companion doesn't appear over other apps">
+  The most common cause is a missing or revoked overlay permission.
+
+  <Steps>
+    <Step title="Check the overlay permission">
+      Go to **Android Settings → Apps → Glimmer → Display over other apps** and make sure it is set to **Allow**.
+    </Step>
+    <Step title="Check the app blocklist">
+      If the companion disappears only in a specific app, that app may be in your blocklist. Go to **Glimmer Settings → Appearance → Hide In Apps** and remove the app if it appears there.
+    </Step>
+    <Step title="Restart Glimmer">
+      Pull down the notification shade, tap the Glimmer notification, and select **Restart**. If no notification is visible, open the Glimmer app directly and tap **Restart Service** from the main menu.
+    </Step>
+  </Steps>
+</Accordion>
+
+<Accordion title="Voice commands don't work">
+  Voice issues are almost always caused by a missing microphone permission or a disabled voice feature.
+
+  <Steps>
+    <Step title="Check the microphone permission">
+      Go to **Android Settings → Apps → Glimmer → Permissions → Microphone** and make sure it is set to **Allow**.
+    </Step>
+    <Step title="Enable voice in Glimmer settings">
+      Navigate to **Glimmer Settings → Voice → Enable** and confirm the toggle is on.
+    </Step>
+    <Step title="Test in a quiet environment">
+      Glimmer uses **Whisper.cpp** for on-device voice recognition, which requires reasonably clear audio input. Background noise or wind can prevent the model from transcribing your speech accurately. Move somewhere quieter and try again.
+    </Step>
+  </Steps>
+</Accordion>
+
+<Accordion title="AI responses are very slow">
+  Slow responses usually mean the active model is too large for your device's available resources.
+
+  <Steps>
+    <Step title="Switch to TinyLlama">
+      Go to **Settings → AI → Manage Models**, select **TinyLlama**, and set it as your active model. It is significantly faster on low-RAM devices.
+    </Step>
+    <Step title="Free up RAM">
+      Close background apps to give Glimmer more memory headroom. You can check current RAM usage in **Android Settings → About Phone → Memory**.
+    </Step>
+    <Step title="Disable cloud mode if your connection is poor">
+      A slow or intermittent internet connection causes cloud-mode queries to time out or stall. Switch to **Settings → AI → Processing Mode → On-Device Only** while on a poor connection.
+    </Step>
+    <Step title="Check available storage">
+      Model files require free space to load correctly. Make sure you have at least **1 GB of free storage**. Go to **Android Settings → Storage** to check.
+    </Step>
+  </Steps>
+</Accordion>
+
+<Accordion title="High battery drain">
+  Two settings account for most of Glimmer's battery use: proactivity and animations.
+
+  <Steps>
+    <Step title="Lower proactivity level">
+      Go to **Settings → Intelligence → Proactivity Level** and set it to **Low**. This reduces how frequently Glimmer polls for contextual updates in the background.
+    </Step>
+    <Step title="Reduce animation speed">
+      Go to **Settings → Appearance → Animation Speed** and select **Slow**. Continuous animations keep the GPU active, which drains battery quickly.
+    </Step>
+    <Step title="Enable Battery Saver Mode">
+      Go to **Settings → General → Battery Saver Mode** and turn it on. This automatically applies low-proactivity and minimal-animation settings when your battery falls below a configurable threshold.
+    </Step>
+  </Steps>
+</Accordion>
+
+<Accordion title="Overlay disappears in some apps">
+  This is intentional behaviour. Glimmer automatically hides the companion in detected full-screen contexts — video players, games, and camera apps — to avoid obscuring content.
+
+  To change this behaviour, go to:
+
+  ```
+  Settings → Appearance → Full-Screen Behavior
+  ```
+
+  Choose **Show With Reduced Opacity** to keep a faint version visible, or **Show Normally** to disable automatic hiding entirely. You can also whitelist specific apps to always show the companion regardless of full-screen state.
+</Accordion>
+
+<Accordion title="Can't import a .soul.json file">
+  Check the three most common causes in order:
+
+  <Steps>
+    <Step title="Validate the JSON structure">
+      The file must be valid JSON that conforms to the **GlimmerSoul 1.0 schema**. Open the file in a text editor and check for missing brackets, trailing commas, or unquoted keys. You can also paste the content into a JSON validator at [jsonlint.com](https://jsonlint.com).
+    </Step>
+    <Step title="Check the file size">
+      The `.soul.json` file must be **under 5 MB**. Files exceeding this limit are rejected at import. If your file is larger, remove unused assets or companion artwork embedded in the JSON.
+    </Step>
+    <Step title="Re-download from the source">
+      If the file was emailed, shared via messaging app, or downloaded over a poor connection, it may have been corrupted in transit. Download it again directly from the original source and retry the import.
+    </Step>
+  </Steps>
+</Accordion>
+
+<Accordion title="Error: insufficient permissions">
+  This error appears when a feature you're trying to use requires a permission that hasn't been granted.
+
+  <Steps>
+    <Step title="Open the Permission Audit screen">
+      Go to **Settings → Security Center → Permission Audit**. Glimmer will display every permission it currently holds and flag any that are missing for features you have enabled.
+    </Step>
+    <Step title="Grant permissions individually">
+      Tap each missing permission in the audit list and follow the prompt to grant it. You only need to grant permissions for features you actually want to use — leaving others denied has no effect on unrelated functionality.
+    </Step>
+  </Steps>
+</Accordion>
+
+---
+
+## Reporting a Bug
+
+If none of the above steps resolve your issue, report it so the team can investigate.
+
+<CardGroup cols={2}>
+  <Card title="GitHub Issues" icon="github" href="https://github.com/ALMLK1996/Glimmer-Assistant-/issues">
+    Open a new issue on GitHub. Include your **Android version**, **Glimmer version** (Settings → About), and **exact steps to reproduce** the problem.
+  </Card>
+  <Card title="Security Issues" icon="shield-exclamation" href="mailto:security@glimmerai.dev">
+    For security vulnerabilities, email **security@glimmerai.dev** directly instead of opening a public issue. Do not include exploit details in a public GitHub issue.
+  </Card>
+</CardGroup>
+
+**What to include in your report:**
+
+```
+- Android version (e.g. Android 13, API 33)
+- Glimmer version (e.g. v1.0.0-alpha)
+- Device model and RAM
+- Steps to reproduce (numbered, as specific as possible)
+- What you expected to happen
+- What actually happened
+- Any error messages or screenshots
+```
+
+<Note>
+  Glimmer is currently in **alpha (v1.0.0-alpha)** — some rough edges are expected while the app matures. Before filing a new issue, check the [GitHub Issues page](https://github.com/ALMLK1996/Glimmer-Assistant-/issues) to see if your problem is already known and has a workaround.
+</Note>

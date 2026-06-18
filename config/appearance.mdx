@@ -1,0 +1,137 @@
+---
+title: "Customize Glimmer's Appearance and Display Settings"
+sidebarTitle: "Appearance"
+description: "Adjust your Glimmer companion's size, position, animation, opacity, and theme to fit your screen and style — all from the Appearance settings panel."
+---
+
+Glimmer's overlay is designed to stay out of your way while being available at a glance. Every aspect of how the companion looks and behaves on screen is configurable — from how large it renders to how quickly it fades when you're not using it.
+
+---
+
+## Companion Display Settings
+
+Control the companion's visual presence through **Settings → Appearance**.
+
+### Size
+
+Choose from three preset sizes:
+
+| Option | Best for |
+|---|---|
+| **Small** | Minimal screen footprint; ideal for small displays or if you prefer subtlety |
+| **Medium** | Balanced default; works well on most phones |
+| **Large** | Easier interaction; useful for accessibility or larger tablets |
+
+Navigate to **Settings → Appearance → Companion Size** to change this at any time.
+
+### Position
+
+You can reposition the companion two ways:
+
+- **Drag directly on screen** — long-press the companion and drag it anywhere on screen. Glimmer snaps it to a comfortable edge position when you release.
+- **Settings → Appearance → Default Position** — choose from preset positions (top-left, top-right, bottom-left, bottom-right, or centre) if you prefer not to drag.
+
+Your chosen position is remembered across restarts and app switches.
+
+### Opacity
+
+Use the **Opacity** slider at **Settings → Appearance → Opacity** to set transparency anywhere from **10% to 100%**. Lower values make the companion nearly invisible when idle, while 100% keeps it fully solid at all times.
+
+### Animation Speed
+
+Control how fluidly the companion moves, pulses, and transitions:
+
+- **Slow** — Gentle, calming motion
+- **Normal** — Default balanced speed
+- **Fast** — Snappy, minimal delay
+
+Set this at **Settings → Appearance → Animation Speed**.
+
+### Auto-Hide
+
+When enabled, the companion fades out after a period of inactivity and reappears the moment you interact with it.
+
+- Toggle auto-hide at **Settings → Appearance → Auto-Hide**
+- Set the inactivity timeout (in seconds) with the **Fade After** slider directly below the toggle
+
+<Tip>
+  Long-press the companion on screen for a quick-access menu that lets you adjust size, opacity, and auto-hide timeout without opening the full Settings panel.
+</Tip>
+
+---
+
+## Overlay Behavior
+
+Fine-tune when and where the companion appears across your apps.
+
+### Hide the companion in specific apps
+
+Add apps to a blocklist to prevent the companion from appearing in them:
+
+```
+Settings → Appearance → Hide In Apps
+```
+
+Tap **Add App** and select any app from your installed list. The companion will not render while that app is in the foreground.
+
+### Full-screen app detection
+
+Glimmer automatically detects full-screen contexts — such as games, video players, and camera apps — and hides the companion to avoid obstructing content. You can adjust this behavior at:
+
+```
+Settings → Appearance → Full-Screen Behavior
+```
+
+Options include **Always Hide** (default), **Show With Reduced Opacity**, or **Show Normally**.
+
+### Do Not Disturb integration
+
+When your device enters Do Not Disturb mode, Glimmer can automatically suppress all companion animations and proactive nudges. Enable this at:
+
+```
+Settings → Appearance → Respect Do Not Disturb
+```
+
+---
+
+## Theme & Skin
+
+### System theme sync
+
+By default, Glimmer's companion and UI panels adapt automatically to your Android system theme — switching between **light** and **dark** mode as your system does. No manual toggle is needed.
+
+To override the system theme and pin Glimmer to a specific mode, go to **Settings → Appearance → Theme** and select **Light**, **Dark**, or **Follow System** (default).
+
+### Custom skins
+
+Community-made skins let you replace the companion's visual appearance entirely — including its shape, colour palette, and idle animations.
+
+To apply a skin:
+
+<Steps>
+  <Step title="Open the skin browser">
+    Go to **Settings → Appearance → Skins**.
+  </Step>
+  <Step title="Browse or import">
+    Browse available skins in the community gallery, or tap **Import from file** to load a `.glimmerskin` file you've downloaded manually.
+  </Step>
+  <Step title="Apply">
+    Tap a skin thumbnail and select **Apply**. The companion updates instantly — no restart required.
+  </Step>
+</Steps>
+
+---
+
+## Accessibility Display Options
+
+<CardGroup cols={3}>
+  <Card title="High Contrast Mode" icon="circle-half-stroke">
+    Increases the contrast of the companion and all Glimmer UI panels for easier visibility. Enable at **Settings → Appearance → Accessibility → High Contrast**.
+  </Card>
+  <Card title="Reduce Animation" icon="person-walking">
+    Minimises or removes motion effects throughout Glimmer, designed for users with motion sensitivity. Enable at **Settings → Appearance → Accessibility → Reduce Animation**.
+  </Card>
+  <Card title="Large Touch Targets" icon="hand-pointer">
+    Increases the tappable area of the companion and all in-app buttons for easier interaction. Enable at **Settings → Appearance → Accessibility → Large Touch Targets**.
+  </Card>
+</CardGroup>

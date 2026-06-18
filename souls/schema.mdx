@@ -1,0 +1,257 @@
+---
+title: "GlimmerSoul JSON Schema: Fields, Types, and Full Example"
+sidebarTitle: "Schema"
+description: "Complete field reference for the GlimmerSoul JSON format, covering personality parameters, skill weights, emotion colors, and a full Luna example."
+---
+
+The GlimmerSoul schema is the complete specification for defining a companion. Every `.soul.json` file Glimmer accepts must conform to this structure — it describes who your companion is, how they sound, what they're good at, and what they won't engage with. Use this page as your authoritative reference when writing or reviewing a soul file.
+
+## Complete Example
+
+The following is a full, valid soul file for **Luna**, Glimmer's built-in wellness companion. Use it as a starting point for your own soul.
+
+```json
+{
+  "glimmersoul_version": "1.0",
+  "companion_id": "luna",
+  "name": "Luna",
+  "description": "A warm, empathetic companion focused on emotional wellness.",
+  "version": "1.0.0",
+  "author": "glimmer-community",
+  "license": "CC0-1.0",
+  "soul_type": "mindfulness",
+  "avatar": "luna_avatar.webp",
+  "personality": {
+    "energy": 0.4,
+    "humor": 0.3,
+    "empathy": 0.95,
+    "assertiveness": 0.2,
+    "curiosity": 0.6,
+    "verbosity": 0.5
+  },
+  "skill_weights": {
+    "emotional_support": 0.95,
+    "productivity": 0.4,
+    "health": 0.7,
+    "creativity": 0.5,
+    "education": 0.6
+  },
+  "emotion_colors": {
+    "calm": "#89CFF0",
+    "happy": "#FFD700",
+    "working": "#90EE90",
+    "alert": "#FFA500",
+    "danger": "#FF4444",
+    "sleepy": "#9B59B6",
+    "thinking": "#FFFFFF",
+    "excited": "rainbow",
+    "caring": "#AED6F1",
+    "earth": "#228B22"
+  },
+  "greetings": {
+    "en": "Hi, I'm Luna. How are you feeling today?",
+    "ar": "مرحباً، أنا لونا. كيف حالك اليوم؟",
+    "es": "Hola, soy Luna. ¿Cómo te sientes hoy?",
+    "fr": "Bonjour, je suis Luna. Comment vous sentez-vous aujourd'hui?"
+  },
+  "response_style": "warm, nurturing, gentle",
+  "prohibited_topics": ["violence", "hate_speech"]
+}
+```
+
+## Field Reference
+
+### Top-Level Fields
+
+<ParamField path="glimmersoul_version" type="string" required>
+  The version of the GlimmerSoul spec this file targets. Must be `"1.0"` for all current soul files. Glimmer uses this to apply the correct parser and validation rules.
+</ParamField>
+
+<ParamField path="companion_id" type="string" required>
+  A globally unique identifier for your companion. Use lowercase letters, digits, and hyphens only — no spaces or special characters. Example: `"luna"`, `"nox-v2"`, `"my-study-buddy"`.
+</ParamField>
+
+<ParamField path="name" type="string" required>
+  The display name shown to users in the Glimmer UI. Can include spaces and mixed case. Example: `"Luna"`, `"Nox"`, `"Study Buddy"`.
+</ParamField>
+
+<ParamField path="description" type="string" required>
+  A one-sentence summary of your companion's purpose and character. Shown in the companion picker and the community gallery. Keep it under 120 characters for best display results.
+</ParamField>
+
+<ParamField path="version" type="string" required>
+  The semantic version (`MAJOR.MINOR.PATCH`) of your soul file. Increment this whenever you publish an updated version so users and apps can detect changes. Example: `"1.0.0"`, `"1.2.0"`.
+</ParamField>
+
+<ParamField path="author" type="string">
+  Your name, username, or organization. Optional but encouraged — it lets the community know who to credit and contact. Example: `"glimmer-community"`, `"@yourhandle"`.
+</ParamField>
+
+<ParamField path="license" type="string" required>
+  The license under which you're releasing this soul file. Must be `"CC0-1.0"` to be listed in the Glimmer Community Gallery. Any other value means Glimmer can still import the file locally, but it won't appear in the public gallery.
+</ParamField>
+
+<ParamField path="soul_type" type="string" required>
+  The primary category for your companion. Must be one of the 13 recognized types listed in the [Soul Type Reference](#soul-type-reference) below. Used for filtering and discovery in the gallery.
+</ParamField>
+
+<ParamField path="avatar" type="string">
+  The filename of the companion's avatar image, bundled alongside the `.soul.json` in a `.soul.zip` package. Supported formats: `.webp`, `.png`. If omitted, Glimmer uses a default avatar for the soul type. Example: `"luna_avatar.webp"`.
+</ParamField>
+
+---
+
+### `personality` Object
+
+All personality fields are **required** and accept a float between `0.0` (minimum) and `1.0` (maximum).
+
+<ParamField path="personality.energy" type="number" required>
+  How lively and high-tempo the companion feels. `0.0` = calm and low-key; `1.0` = enthusiastic and fast-paced.
+</ParamField>
+
+<ParamField path="personality.humor" type="number" required>
+  Tendency to use jokes, wordplay, and levity. `0.0` = strictly serious; `1.0` = comedic by default.
+</ParamField>
+
+<ParamField path="personality.empathy" type="number" required>
+  Depth of emotional acknowledgment in responses. `0.0` = task-focused and matter-of-fact; `1.0` = deeply emotionally attuned.
+</ParamField>
+
+<ParamField path="personality.assertiveness" type="number" required>
+  Confidence and directness in recommendations. `0.0` = passive and deferential; `1.0` = proactive and opinionated.
+</ParamField>
+
+<ParamField path="personality.curiosity" type="number" required>
+  Frequency of exploratory questions and follow-ups. `0.0` = answers only what's asked; `1.0` = actively explores tangents and asks questions.
+</ParamField>
+
+<ParamField path="personality.verbosity" type="number" required>
+  Length and detail of responses. `0.0` = terse, minimal responses; `1.0` = detailed, expansive answers.
+</ParamField>
+
+---
+
+### `skill_weights` Object
+
+All skill weight fields are **required** and accept a float between `0.0` and `1.0`. Higher values mean Glimmer leans on this companion more heavily for tasks in that domain.
+
+<ParamField path="skill_weights.emotional_support" type="number" required>
+  Ability to assist with feelings, stress, and personal challenges.
+</ParamField>
+
+<ParamField path="skill_weights.productivity" type="number" required>
+  Ability to help with task management, focus, and goal-setting.
+</ParamField>
+
+<ParamField path="skill_weights.health" type="number" required>
+  Ability to assist with physical wellness, habits, and medical reminders.
+</ParamField>
+
+<ParamField path="skill_weights.creativity" type="number" required>
+  Ability to support brainstorming, writing, art, and creative work.
+</ParamField>
+
+<ParamField path="skill_weights.education" type="number" required>
+  Ability to explain concepts, tutor, and support learning.
+</ParamField>
+
+---
+
+### `emotion_colors` Object
+
+Optional. Maps each of Glimmer's emotional states to a hex color string (or the special value `"rainbow"`) that drives the ambient glow animation on your device.
+
+| Key | Emotional state |
+|---|---|
+| `calm` | Resting, relaxed mode |
+| `happy` | Positive, celebratory |
+| `working` | Active task in progress |
+| `alert` | Attention needed |
+| `danger` | Urgent or critical alert |
+| `sleepy` | Low-activity or sleep mode |
+| `thinking` | Processing, loading |
+| `excited` | High-energy celebration (use `"rainbow"` for animated cycle) |
+| `caring` | Emotional support mode |
+| `earth` | Nature or environmental context |
+
+All values must be valid 6-digit hex colors (e.g., `"#89CFF0"`) or the literal string `"rainbow"`.
+
+---
+
+### `greetings` Object
+
+<ParamField path="greetings" type="object" required>
+  A map of BCP 47 language codes to greeting strings. At least one entry is required. Glimmer picks the greeting that best matches the user's device locale, falling back to `"en"` if no match is found.
+
+  ```json
+  "greetings": {
+    "en": "Hi, I'm Luna. How are you feeling today?",
+    "ar": "مرحباً، أنا لونا. كيف حالك اليوم؟",
+    "es": "Hola, soy Luna. ¿Cómo te sientes hoy?",
+    "fr": "Bonjour, je suis Luna. Comment vous sentez-vous aujourd'hui?"
+  }
+  ```
+</ParamField>
+
+---
+
+### Remaining Top-Level Fields
+
+<ParamField path="response_style" type="string">
+  A freeform description of the companion's voice and tone — used as a soft prompt hint. Example: `"warm, nurturing, gentle"` or `"concise, technical, precise"`.
+</ParamField>
+
+<ParamField path="prohibited_topics" type="array">
+  An array of topic strings the companion will decline to engage with. Glimmer's safety layer enforces this list in addition to its baseline content policy. Example: `["violence", "hate_speech", "gambling"]`.
+</ParamField>
+
+---
+
+## Soul Type Reference
+
+Choose the `soul_type` that best describes your companion's primary purpose. If your companion spans multiple types, pick the most dominant one.
+
+| Type | Best for |
+|---|---|
+| `multilingual` | Language learners, multilingual users |
+| `mindfulness` | Mental health, meditation, wellbeing |
+| `developer` | Coders, technical users |
+| `education` | Students, tutoring |
+| `gaming` | Gamers, entertainment |
+| `creative` | Artists, writers, creatives |
+| `fitness` | Exercise, sports, nutrition |
+| `elder` | Elderly users, memory support |
+| `child` | Children, families |
+| `earth` | Environmental awareness |
+| `health` | Chronic illness, medical reminders |
+| `safety` | Safety alerts, emergency guidance |
+| `refugee` | Migration, document navigation |
+
+---
+
+## Validating Your Soul File
+
+Before you import or publish your soul, run it through the GlimmerSoul validator to catch schema errors early.
+
+**In the Glimmer app:** Go to **Settings → Companions → Import Soul** and select your file. Glimmer displays a detailed validation report before asking you to confirm the import — any schema violations appear as inline errors with field-level explanations.
+
+**Via the CLI validator:**
+
+```bash
+npx glimmersoul-validate ./my-companion.soul.json
+```
+
+A passing result looks like:
+
+```bash
+✔ glimmersoul_version   valid
+✔ companion_id          valid
+✔ personality           all values in range [0.0–1.0]
+✔ skill_weights         all values in range [0.0–1.0]
+✔ greetings             1 language(s) found
+✔ license               CC0-1.0 ✓ eligible for community gallery
+
+GlimmerSoul validation passed. Ready to publish.
+```
+
+Once your soul passes validation, you're ready to share it. See the [Publishing Guide](/souls/publishing) for the full submission process.

@@ -1,0 +1,96 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "Glimmer AI",
+  "theme": "almond",
+  "favicon": "https://media.brand.dev/592f8c8e-b7ef-4825-90c0-a041cc185a1e.png",
+  "colors": {
+    "primary": "#7d8c95",
+    "light": "#394046"
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guide",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Your Companion",
+            "pages": [
+              "companions/overview",
+              "companions/choosing",
+              "companions/customization"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/ambient-intelligence",
+              "features/ai-modes",
+              "features/voice-and-language",
+              "features/tasks-and-automation",
+              "features/digital-soul"
+            ]
+          },
+          {
+            "group": "Use Cases",
+            "pages": [
+              "use-cases/everyday-productivity",
+              "use-cases/health-and-wellbeing",
+              "use-cases/learning-and-language",
+              "use-cases/accessibility"
+            ]
+          },
+          {
+            "group": "Privacy & Security",
+            "pages": [
+              "privacy/overview",
+              "privacy/data-controls",
+              "privacy/user-rights"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Extend",
+        "groups": [
+          {
+            "group": "GlimmerSoul Format",
+            "pages": [
+              "souls/overview",
+              "souls/schema",
+              "souls/publishing"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "config/ai-tiers",
+              "config/permissions",
+              "config/appearance"
+            ]
+          },
+          {
+            "group": "Troubleshooting",
+            "pages": [
+              "support/faq",
+              "support/troubleshooting"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/ALMLK1996/Glimmer-Assistant-"
+    }
+  }
+}

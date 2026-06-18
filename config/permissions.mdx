@@ -1,0 +1,89 @@
+---
+title: "Android Permissions Glimmer Requests and Why It Needs Them"
+sidebarTitle: "Permissions"
+description: "Glimmer requests only the permissions each feature needs. Learn which are required, which are optional, and how to review or revoke them at any time."
+---
+
+Glimmer follows a minimal permissions philosophy — it requests only what it needs, only when you activate the feature that needs it. You are never asked to grant a batch of permissions upfront, and every permission prompt includes a plain-language explanation of why it's needed.
+
+---
+
+## Required Permission
+
+Only one permission is required for Glimmer to function at all.
+
+### SYSTEM\_ALERT\_WINDOW (Display over other apps)
+
+The overlay permission allows Glimmer's companion to float above other applications. Without it, the companion cannot appear on screen.
+
+**How to grant:**
+
+<Steps>
+  <Step title="Open Android Settings">
+    Go to **Android Settings → Apps → Glimmer**.
+  </Step>
+  <Step title="Find the overlay option">
+    Tap **Display over other apps**.
+  </Step>
+  <Step title="Enable the permission">
+    Toggle **Allow display over other apps** to on.
+  </Step>
+</Steps>
+
+Android requires this permission to be granted manually through system settings — Glimmer cannot request it through the standard runtime permission dialog.
+
+---
+
+## Optional Permissions
+
+Glimmer requests each of the following permissions only if you explicitly enable the corresponding feature. Disabling a feature automatically stops Glimmer from using its permission.
+
+| Permission | Feature | How to grant | How to revoke |
+|---|---|---|---|
+| `RECORD_AUDIO` | Voice commands | Settings → Voice → Enable | Android Settings → Apps → Permissions |
+| `SEND_SMS` | SMS automation | Settings → Tasks → Enable SMS | Android Settings → Apps → Permissions |
+| `READ_SMS` | SMS context | Settings → Tasks → Enable SMS | Android Settings → Apps → Permissions |
+| `READ_CALENDAR` | Calendar context | Settings → Intelligence → Calendar | Android Settings → Apps → Permissions |
+| `WRITE_CALENDAR` | Calendar automation | Settings → Tasks → Calendar | Android Settings → Apps → Permissions |
+| `READ_MEDIA_IMAGES` | Photo deduplication | Settings → Tasks → Photos | Android Settings → Apps → Permissions |
+| `SCHEDULE_EXACT_ALARM` | Precise reminders | Settings → Tasks → Reminders | Android Settings → Apps → Permissions |
+
+---
+
+## Reviewing and Revoking Permissions
+
+You can audit and revoke any permission Glimmer holds at any time through two paths:
+
+**Via Android system settings:**
+
+```
+Android Settings → Apps → Glimmer → Permissions
+```
+
+Tap any listed permission and select **Deny** to revoke it immediately.
+
+**Via Glimmer's built-in audit tool:**
+
+```
+Glimmer Settings → Security Center → Permission Audit
+```
+
+The Permission Audit screen shows every permission Glimmer currently holds, the feature it is tied to, and a one-tap revoke button for each one. This is the fastest way to review your full permission footprint without leaving Glimmer.
+
+---
+
+## What Happens if You Deny a Permission
+
+Glimmer is designed to degrade gracefully. If you deny or revoke a permission:
+
+- **Only the affected feature is disabled.** Everything else continues working normally.
+- Glimmer will not crash, show error screens, or prompt you repeatedly.
+- If you later want to re-enable a feature, grant the permission again and the feature will resume automatically.
+
+For example, if you revoke `RECORD_AUDIO`, voice commands stop working but text input, the overlay companion, and all other features remain fully functional.
+
+---
+
+<Note>
+  Glimmer never requests **Contacts**, **Location**, or **Camera** permissions. These capabilities are outside Glimmer's feature set by design, and the permissions are not declared in the app manifest.
+</Note>

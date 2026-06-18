@@ -1,0 +1,95 @@
+---
+title: "Glimmer AI Privacy Center: Manage Your Data Controls"
+sidebarTitle: "Data Controls"
+description: "Use Glimmer's Privacy Center to view, delete, or export all your data. Set consent levels, disable telemetry, and manage per-feature data controls."
+---
+
+The Privacy Center is your control panel for everything data-related in Glimmer. Every category of data the app touches, every permission it holds, and every consent decision you have ever made is visible and adjustable from a single screen. You do not need to hunt through nested settings menus or contact support to change what Glimmer knows about you.
+
+Open it at any time: **Settings > Privacy Center**.
+
+## Four-Tier Consent System
+
+Glimmer organises data collection into four clearly defined tiers. You can see exactly what each tier covers and adjust your choices at any time.
+
+<CardGroup cols={1}>
+  <Card title="Tier 1 — Essential" icon="circle-dot">
+    The minimum data required for Glimmer to function: core AI inference, language processing, and UI rendering. **This tier cannot be disabled** — without it, the app cannot run. No personal content is included at this tier.
+  </Card>
+  <Card title="Tier 2 — Optional" icon="toggle-on">
+    Conversation memory, personalisation, and preferences sync. **Off by default** — you choose whether to enable these to make Glimmer feel like it knows you. You can enable or disable any Optional feature in Privacy Center at any time, and revoke consent immediately.
+  </Card>
+  <Card title="Tier 3 — Advanced" icon="toggle-off">
+    Cloud AI model enhancement, multi-device sync, and Heritage archive backup. **Off by default.** These features unlock Glimmer's most powerful capabilities but require data to leave your device under encrypted, legally governed conditions. Each feature requires separate, explicit opt-in.
+  </Card>
+  <Card title="Tier 4 — Experimental" icon="flask">
+    Research participation and new feature beta testing. **Always off until you explicitly opt in.** You will be shown a clear description of what each experimental feature does — and what data it touches — before you are asked to consent. Extra protections apply.
+  </Card>
+</CardGroup>
+
+## In-App Privacy Tools
+
+| Tool | Location | What it does |
+|---|---|---|
+| **Privacy Center** | Settings > Privacy Center | Overview of all data categories, current status, and quick toggles |
+| **Transparency Center** | Settings > Privacy Center > Transparency Center | Real-time log of every data access event — what was accessed, when, and why |
+| **Security Center** | Settings > Privacy Center > Security Center | Encryption status for all on-device stores, full audit of active Android permissions |
+| **Consent Log** | Settings > Privacy Center > Consent Log | Timestamped history of every consent choice you have made, including changes |
+| **Data Deletion** | Settings > Privacy Center > Delete All Data | One-tap deletion of all data with cryptographic key destruction |
+
+## How to Delete Your Data
+
+<Steps>
+  <Step title="Navigate to Data Deletion">
+    Open **Settings > Privacy Center > Delete All Data**.
+  </Step>
+  <Step title="Review what will be deleted">
+    Glimmer shows you a summary of every data category that will be erased. Read through and confirm you understand what deletion covers.
+  </Step>
+  <Step title="Confirm deletion">
+    Tap **Confirm Delete**. You will be asked once more to confirm — this action cannot be undone.
+  </Step>
+  <Step title="Active data cleared">
+    All active on-device data is cleared immediately. Any data in cloud stores (if cloud features were enabled) is deleted within **30 days**.
+  </Step>
+  <Step title="Backups purged">
+    Cloud backups (if cloud features were enabled) are purged within **90 days**.
+  </Step>
+  <Step title="Cryptographic keys destroyed">
+    The encryption keys for your on-device data are destroyed at the moment of deletion. Even if data fragments persist in storage media, they are permanently inaccessible — there is no recovery path.
+  </Step>
+</Steps>
+
+## How to Export Your Data
+
+You own your data and you can take it with you at any time:
+
+1. Go to **Settings > Privacy Center > Export My Data**.
+2. Select the data categories you want to include, or choose **Export All**.
+3. Tap **Request Export**. Glimmer begins packaging your data.
+4. Your export will be ready **within 48 hours**. You will receive an in-app notification when it is ready.
+5. Download the export as a **JSON file** using the open standard format — readable by any standard JSON tool.
+
+Your export includes:
+
+- Full conversation history (if enabled)
+- Soul and companion configuration
+- Consent log with full history
+- App settings and preferences
+- Heritage recordings (if stored)
+
+## Android Permission Reference
+
+Glimmer requests only the permissions it genuinely needs. Here is every permission the app may request, what it is used for, and whether it is required:
+
+| Permission | Used for | Required? |
+|---|---|---|
+| Overlay display | Drawing the companion above other apps | **Yes** — core functionality |
+| Microphone | Voice command input and pronunciation feedback | No — opt-in only |
+| SMS sending | SMS automation (e.g., *"Text Mum I'll be late"*) | No — opt-in only |
+| Calendar access | Pulling events for morning briefings and scheduling | No — opt-in only |
+| Media / photo access | Photo deduplication feature | No — opt-in only |
+
+You can review the current status of all granted permissions and revoke any optional permission at any time from **Settings > Privacy Center > Security Center > Permission Audit**.
+
+Revoking a permission disables only the features that depend on it — the rest of Glimmer continues to work normally.

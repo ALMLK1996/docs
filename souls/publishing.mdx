@@ -1,0 +1,105 @@
+---
+title: "Publish Your Custom Glimmer Companion to the Community"
+sidebarTitle: "Publishing"
+description: "Share your GlimmerSoul companion publicly — write your .soul.json, validate the schema, host the file, and submit to the Glimmer community gallery."
+---
+
+Building a companion for yourself is satisfying — but sharing it with the community is where the real impact happens. When you publish your `.soul.json` file, anyone running Glimmer can import your companion in seconds. This guide walks you through every step, from writing your first soul file to seeing your companion listed in the Glimmer Community Gallery.
+
+## Publishing Steps
+
+<Steps>
+  <Step title="Create your soul.json file">
+    Write your companion's `.soul.json` using the [GlimmerSoul Schema Reference](/souls/schema). Every required field must be present and valid. At minimum, you need:
+
+    - `glimmersoul_version`, `companion_id`, `name`, `description`, `version`, `license`, `soul_type`
+    - A `personality` object with all six trait values
+    - A `skill_weights` object with all five domain values
+    - A `greetings` object with at least one language entry
+
+    Name your file using your `companion_id` — for example, `luna.soul.json`. If you're including an avatar image, bundle both files into a single `.soul.zip` archive.
+  </Step>
+
+  <Step title="Test your companion locally">
+    Before sharing anything publicly, import your soul into Glimmer on your own device and spend time with it.
+
+    1. Copy the `.soul.json` file to your Android device.
+    2. Open **Glimmer → Settings → Companions → Import Soul**.
+    3. Select your file and review the validation preview.
+    4. Confirm the import and switch to your new companion.
+
+    Test across multiple interactions: try different moods, tasks, and languages. Check that the greeting appears correctly, the emotion colors look right, and the companion's tone matches your intended personality settings.
+  </Step>
+
+  <Step title="Validate the schema">
+    Run the GlimmerSoul validator to confirm your file passes all schema checks before submission. The community review team will reject files that fail validation, so catching errors early saves everyone time.
+
+    ```bash
+    npx glimmersoul-validate ./your-companion.soul.json
+    ```
+
+    Fix any reported issues and re-run until you see:
+
+    ```bash
+    GlimmerSoul validation passed. Ready to publish.
+    ```
+
+    Pay special attention to the `license` field — it must be `"CC0-1.0"` for gallery eligibility.
+  </Step>
+
+  <Step title="Host your file publicly">
+    You control where your soul file lives. Any stable public URL works. Popular options include:
+
+    - **GitHub Releases** — upload your `.soul.json` or `.soul.zip` as a release asset; the URL stays stable across updates
+    - **GitHub raw file** — host directly in a public repo and link to the raw URL
+    - **Your own website or CDN** — ideal if you want full control over versioning and analytics
+    - **File hosting services** — any service that serves direct download links
+
+    Make sure the URL returns the file directly (not a webpage wrapping it) and that it stays accessible after submission. When you update your companion, increment the `version` field in your soul file.
+  </Step>
+
+  <Step title="Submit to the community gallery">
+    Once your file is live and validated, submit it for review:
+
+    - **GitHub Discussion** — open a new discussion in the [glimmer-souls community repo](https://github.com/glimmer-ai/glimmer-souls/discussions) under the **Submit a Soul** category. Include your companion's name, `soul_type`, a brief description, and the direct download URL.
+    - **Pull Request** — if you prefer, fork the community repo, add your soul file to the `/community` directory, and open a PR. Follow the PR template for a smoother review.
+
+    Either path works — choose whichever fits your workflow.
+  </Step>
+</Steps>
+
+## Community Guidelines
+
+All souls submitted to the gallery must meet these requirements. Submissions that don't comply will be declined during review.
+
+- **CC0-1.0 license required.** Your soul file must include `"license": "CC0-1.0"`. This ensures every user who downloads your companion has full freedom to use, modify, and redistribute it.
+- **No prohibited content.** Your companion must not be designed to produce, encourage, or facilitate violence, hate speech, manipulation, harassment, or illegal activity — regardless of what appears in `prohibited_topics`.
+- **At least one greeting language.** The `greetings` object must contain at least one valid BCP 47 language entry. Companions with no greetings cannot be imported.
+- **Author attribution is encouraged but not required.** The `author` field is optional — but adding it helps users reach you for feedback, collaboration, and bug reports.
+
+## Tips for a Great Companion
+
+Follow these practices to make your companion stand out and serve users well:
+
+<CardGroup cols={2}>
+  <Card title="Write diverse multilingual greetings" icon="globe">
+    Even if your companion is niche, adding greetings in a few languages dramatically expands who can enjoy it. Prioritize languages that match your target `soul_type` — for example, `refugee` companions should cover Arabic, Dari, French, and Spanish at minimum.
+  </Card>
+  <Card title="Balance skill_weights intentionally" icon="sliders">
+    Don't set every skill weight to `1.0`. Giving your companion a clear profile — high `emotional_support` and moderate `productivity`, for instance — makes it feel cohesive and purposeful rather than generic.
+  </Card>
+  <Card title="Set clear prohibited_topics" icon="shield">
+    Use `prohibited_topics` to keep your companion focused and safe. A `child` soul should prohibit significantly more topics than a `developer` soul. Explicit topic boundaries also build user trust.
+  </Card>
+  <Card title="Test on multiple device types" icon="mobile">
+    Emotion colors render differently on OLED vs. LCD screens, and avatar images scale across a range of display sizes. Test on at least two device types — or share a pre-release build with a few community members before your official submission.
+  </Card>
+</CardGroup>
+
+<Note>
+  Community review is entirely volunteer-based. After you submit, allow **1–2 weeks** for a reviewer to evaluate your companion. You'll receive feedback via your GitHub Discussion or PR thread. If your submission needs changes, you can update your soul file and re-submit in the same thread — there's no need to open a new one.
+</Note>
+
+<Tip>
+  You don't have to start from scratch. Fork the **Luna** (mindfulness) or **Nox** (developer) soul file from the [community repo](https://github.com/glimmer-ai/glimmer-souls/tree/main/official) as a template, rename the `companion_id`, and customize from there. Both files are CC0 and designed to be remixed.
+</Tip>
