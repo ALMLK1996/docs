@@ -1,55 +1,16 @@
-# Mintlify Starter Kit
+# Glimmer AI documentation
 
-Use the starter kit to get your docs deployed and ready to customize.
+This repository contains the Mintlify documentation for Glimmer AI, an Android companion described across guides for setup, companions, ambient intelligence, voice, automation, privacy, and customization.
 
-Click the green **Use this template** button at the top of this repo to copy the Mintlify starter kit. The starter kit contains examples with
+## Documentation map
 
-- Guide pages
-- Navigation
-- Customizations
-- API reference pages
-- Use of popular components
+- **Get started:** [Introduction](./introduction.mdx), [5-minute quickstart](./quickstart.mdx), and [installation](./installation.mdx).
+- **Companions:** [Meet the companions](./companions/overview.mdx), [choose one](./companions/choosing.mdx), and [customize one](./companions/customization.mdx).
+- **Features:** [Ambient intelligence](./features/ambient-intelligence.mdx), [AI modes](./features/ai-modes.mdx), [voice and languages](./features/voice-and-language.mdx), [tasks and automation](./features/tasks-and-automation.mdx), and [digital souls](./features/digital-soul.mdx).
+- **Use cases:** [Everyday productivity](./use-cases/everyday-productivity.mdx), [health and wellbeing](./use-cases/health-and-wellbeing.mdx), [learning and language](./use-cases/learning-and-language.mdx), and [accessibility](./use-cases/accessibility.mdx).
+- **Privacy and configuration:** [Privacy overview](./privacy/overview.mdx), [data controls](./privacy/data-controls.mdx), [user rights](./privacy/user-rights.mdx), [AI tiers](./config/ai-tiers.mdx), [permissions](./config/permissions.mdx), and [appearance](./config/appearance.mdx).
+- **Extend and get help:** [GlimmerSoul overview](./souls/overview.mdx), [schema](./souls/schema.mdx), [publishing](./souls/publishing.mdx), [FAQ](./support/faq.mdx), and [troubleshooting](./support/troubleshooting.mdx).
 
-**[Follow the full quickstart guide](https://starter.mintlify.com/quickstart)**
+## Preview locally
 
-## AI-assisted writing
-
-Set up your AI coding tool to work with Mintlify:
-
-```bash
-npx skills add https://mintlify.com/docs
-```
-
-This command installs Mintlify's documentation skill for your configured AI tools like Claude Code, Cursor, Windsurf, and others. The skill includes component reference, writing standards, and workflow guidance.
-
-See the [AI tools guides](/ai-tools) for tool-specific setup.
-
-## Development
-
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
-
-```
-npm i -g mint
-```
-
-Run the following command at the root of your documentation, where your `docs.json` is located:
-
-```
-mint dev
-```
-
-View your local preview at `http://localhost:3000`.
-
-## Publishing changes
-
-Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app) to propagate changes from your repo to your deployment. Changes are deployed to production automatically after pushing to the default branch.
-
-## Need help?
-
-### Troubleshooting
-
-- If your dev environment isn't running: Run `mint update` to ensure you have the most recent version of the CLI.
-- If a page loads as a 404: Make sure you are running in a folder with a valid `docs.json`.
-
-### Resources
-- [Mintlify documentation](https://mintlify.com/docs)
+Install the [Mintlify CLI](https://www.npmjs.com/package/mint), then run `mint dev` from this directory (the one containing `docs.json`). The local preview is available at `http://localhost:3000`.
