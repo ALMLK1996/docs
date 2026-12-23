@@ -1,93 +1,36 @@
 ---
-title: "Install Glimmer AI on Android: Complete Setup Guide"
+title: "Glimmer AI on Android: Development Status"
 sidebarTitle: "Installation"
-description: "Install Glimmer AI on any Android 9+ device from the Play Store or by building from source. Includes minimum hardware requirements and first-launch steps."
+description: "Information about the Glimmer Android development build, device requirements, and project status."
 ---
 
-Glimmer AI runs on any Android device at **API level 28 (Android 9.0) or higher** — no root, no special firmware, no cloud account required. You can install it in seconds from the Google Play Store or, if you prefer full transparency and control, build the APK directly from the open-source repository. This page covers both paths, hardware requirements, and what to do if something goes wrong.
+Glimmer AI is an Android project in early development and has no public release yet.
 
 ## System requirements
 
 <Note>
-  Glimmer AI is currently at **v1.0.0-alpha**. Some features described in this documentation are under active development. Performance figures and requirements may change before the stable release.
+  Glimmer AI is currently at **v0.1.0-alpha**. Some features described in this documentation are under active development. Performance figures and requirements may change before the stable release.
 </Note>
 
 | Requirement | Minimum | Recommended |
 |---|---|---|
-| Android version | 9.0 (API 28) | 12+ |
+| Android version | 15 (API 35) | — |
 | RAM | 0.8 GB free | 4 GB+ |
 | Storage | 200 MB | 1 GB+ |
 | CPU architecture | ARMv8 | Snapdragon 778G+ |
 
 Glimmer dynamically selects the appropriate AI model for your hardware tier, so even budget devices get a capable on-device experience — just with a smaller model and lower token throughput (see [AI performance by device tier](#ai-performance-by-device-tier) below).
 
-## Method 1: Google Play Store
+## Source code
 
-The Play Store is the fastest way to install Glimmer and ensures you always receive automatic updates.
+Glimmer is in early development and has no public release. See the [project status](https://github.com/ALMLK1996/Glimmer-Assistant#project-status) for updates.
 
-<Steps>
-  <Step title="Open the Google Play Store">
-    On your Android device, open the **Play Store** app. Make sure you're signed in to a Google account.
-  </Step>
-  <Step title="Search for Glimmer AI">
-    Tap the search bar at the top and type **Glimmer AI**. Select the result published by **Glimmer AI Inc.** — look for the aurora-gradient icon.
-  </Step>
-  <Step title="Tap Install">
-    Tap the **Install** button. Glimmer AI is free to download. The download is approximately 180 MB including the base on-device model.
-  </Step>
-  <Step title="Open the app">
-    Once installation finishes, tap **Open** in the Play Store or find **Glimmer AI** in your app drawer. Follow the [first-launch steps](#first-launch) to grant the overlay permission and choose your companion.
-  </Step>
-</Steps>
+The repository does not include a Gradle wrapper. Consult the [development setup](https://github.com/ALMLK1996/Glimmer-Assistant#getting-started); the build is still in development.
 
-## Method 2: Build from source
-
-Building from source gives you complete visibility into the code running on your device and lets you modify or audit Glimmer before installing.
-
-<Steps>
-  <Step title="Install prerequisites">
-    Before cloning the repository, make sure the following tools are installed and available in your `PATH`:
-
-    | Tool | Required version |
-    |---|---|
-    | Android Studio | Hedgehog (2023.1.1) or later |
-    | JDK | 17 |
-    | Android SDK | API 35 |
-    | Gradle | Bundled via wrapper (no separate install needed) |
-
-    In Android Studio, open **SDK Manager** and confirm that **Android SDK Platform 35** and **Android SDK Build-Tools 35.0.0** are installed.
-  </Step>
-  <Step title="Clone the repository">
-    Open a terminal and clone the Glimmer AI source code:
-
-    ```bash
-    git clone https://github.com/glimmer-ai/glimmer.git
-    cd glimmer
-    ```
-  </Step>
-  <Step title="Build the debug APK">
-    Use the Gradle wrapper to compile a debug build:
-
-    ```bash
-    ./gradlew assembleDebug
-    ```
-
-    The compiled APK will be output to `app/build/outputs/apk/debug/app-debug.apk`. Build time is typically 3–6 minutes on a modern machine.
-  </Step>
-  <Step title="Install to a connected device">
-    Connect your Android device via USB (with **USB debugging** enabled in Developer Options), then run:
-
-    ```bash
-    ./gradlew installDebug
-    ```
-
-    Alternatively, transfer the APK file to your device and open it to sideload manually — see the [troubleshooting section](#troubleshooting) if Android blocks installation from unknown sources.
-
-    <Tip>
-      To install on an emulator, start an AVD in Android Studio first. `installDebug` automatically targets any running emulator if no physical device is connected.
-    </Tip>
-  </Step>
-</Steps>
+```bash
+git clone https://github.com/ALMLK1996/Glimmer-Assistant.git glimmer
+cd glimmer
+```
 
 ## AI performance by device tier
 
@@ -106,7 +49,7 @@ Glimmer automatically loads the best model your device can handle. The table bel
 
 ## First launch
 
-After installation — whether from the Play Store or from source — the first-launch flow is the same:
+For a development build, the first-launch flow is subject to change:
 
 1. **Grant Draw over other apps** — Android will prompt you immediately. Navigate to **Settings → Apps → Glimmer AI → Display over other apps** and toggle Allow.
 2. **Choose your companion** — pick from the nine available archetypes.
@@ -138,5 +81,5 @@ Android blocks APKs from unknown sources by default. To allow sideloading:
 4. Open the APK again to resume installation.
 
 <Warning>
-  Only install APKs you have built yourself from the official Glimmer repository, or downloaded directly from the official Glimmer AI website. Do not install APKs from third-party app stores or file-sharing sites.
+  Only install APKs you have built yourself from the official Glimmer repository. Do not install APKs from third-party app stores or file-sharing sites.
 </Warning>
