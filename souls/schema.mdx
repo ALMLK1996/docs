@@ -1,14 +1,14 @@
 ---
 title: "GlimmerSoul JSON Schema: Fields, Types, and Full Example"
 sidebarTitle: "Schema"
-description: "Complete field reference for the GlimmerSoul JSON format, covering personality parameters, skill weights, emotion colors, and a full Luna example."
+description: "Reference for the documented GlimmerSoul format; the current Android prototype does not import or validate these files."
 ---
 
-The GlimmerSoul schema is the complete specification for defining a companion. Every `.soul.json` file Glimmer accepts must conform to this structure — it describes who your companion is, how they sound, what they're good at, and what they won't engage with. Use this page as your authoritative reference when writing or reviewing a soul file.
+This page records the previously documented GlimmerSoul JSON format as a project reference. It is not a feature guide: the current Android prototype does not import or validate `.soul.json` files.
 
 ## Complete Example
 
-The following is a full, valid soul file for **Luna**, Glimmer's built-in wellness companion. Use it as a starting point for your own soul.
+The following illustrative example describes **Luna** as a wellness companion; it is not an importable file in the current prototype.
 
 ```json
 {
@@ -64,7 +64,7 @@ The following is a full, valid soul file for **Luna**, Glimmer's built-in wellne
 ### Top-Level Fields
 
 <ParamField path="glimmersoul_version" type="string" required>
-  The version of the GlimmerSoul spec this file targets. Must be `"1.0"` for all current soul files. Glimmer uses this to apply the correct parser and validation rules.
+  The version of the documented GlimmerSoul format. This example uses `"1.0"`; the current prototype has no corresponding parser or validation workflow.
 </ParamField>
 
 <ParamField path="companion_id" type="string" required>
@@ -76,7 +76,7 @@ The following is a full, valid soul file for **Luna**, Glimmer's built-in wellne
 </ParamField>
 
 <ParamField path="description" type="string" required>
-  A one-sentence summary of your companion's purpose and character. Shown in the companion picker and the community gallery. Keep it under 120 characters for best display results.
+  A one-sentence summary of the companion's purpose and character in the documented format.
 </ParamField>
 
 <ParamField path="version" type="string" required>
@@ -88,15 +88,15 @@ The following is a full, valid soul file for **Luna**, Glimmer's built-in wellne
 </ParamField>
 
 <ParamField path="license" type="string" required>
-  The license under which you're releasing this soul file. Must be `"CC0-1.0"` to be listed in the Glimmer Community Gallery. Any other value means Glimmer can still import the file locally, but it won't appear in the public gallery.
+  The license identifier in the documented format. The example uses `"CC0-1.0"`; it does not establish an available gallery or local import.
 </ParamField>
 
 <ParamField path="soul_type" type="string" required>
-  The primary category for your companion. Must be one of the 13 recognized types listed in the [Soul Type Reference](#soul-type-reference) below. Used for filtering and discovery in the gallery.
+  The primary category in the documented format; see the 13 entries in the [Soul Type Reference](#soul-type-reference) below.
 </ParamField>
 
 <ParamField path="avatar" type="string">
-  The filename of the companion's avatar image, bundled alongside the `.soul.json` in a `.soul.zip` package. Supported formats: `.webp`, `.png`. If omitted, Glimmer uses a default avatar for the soul type. Example: `"luna_avatar.webp"`.
+  An avatar image filename in the documented format. Example: `"luna_avatar.webp"`.
 </ParamField>
 
 ---
@@ -202,7 +202,7 @@ All values must be valid 6-digit hex colors (e.g., `"#89CFF0"`) or the literal s
 </ParamField>
 
 <ParamField path="prohibited_topics" type="array">
-  An array of topic strings the companion will decline to engage with. Glimmer's safety layer enforces this list in addition to its baseline content policy. Example: `["violence", "hate_speech", "gambling"]`.
+  An array of topic strings in the documented format. The current prototype does not import this field. Example: `["violence", "hate_speech", "gambling"]`.
 </ParamField>
 
 ---
@@ -229,29 +229,8 @@ Choose the `soul_type` that best describes your companion's primary purpose. If 
 
 ---
 
-## Validating Your Soul File
+## Import and validator status
 
-Before you import or publish your soul, run it through the GlimmerSoul validator to catch schema errors early.
+The current Android prototype does not provide a GlimmerSoul import or validation workflow. The previously listed `glimmersoul-validate` npm package is unavailable at the npm registry (HTTP 404).
 
-**In the Glimmer app:** Go to **Settings → Companions → Import Soul** and select your file. Glimmer displays a detailed validation report before asking you to confirm the import — any schema violations appear as inline errors with field-level explanations.
-
-**Via the CLI validator:**
-
-```bash
-npx glimmersoul-validate ./my-companion.soul.json
-```
-
-A passing result looks like:
-
-```bash
-✔ glimmersoul_version   valid
-✔ companion_id          valid
-✔ personality           all values in range [0.0–1.0]
-✔ skill_weights         all values in range [0.0–1.0]
-✔ greetings             1 language(s) found
-✔ license               CC0-1.0 ✓ eligible for community gallery
-
-GlimmerSoul validation passed. Ready to publish.
-```
-
-Once your soul passes validation, you're ready to share it. See the [Publishing Guide](/souls/publishing) for the full submission process.
+The app menu path, CLI command, sample validation output, and publishing instructions formerly shown in this section are not current usage instructions. No supported validator or publishing channel is documented here; see the [publishing status](/souls/publishing) for the current project position.
