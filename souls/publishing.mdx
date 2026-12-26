@@ -1,32 +1,7 @@
 ---
-title: "Prepare and Share a GlimmerSoul Companion"
+title: "GlimmerSoul Publishing Status"
 sidebarTitle: "Publishing"
-description: "Prepare a GlimmerSoul companion and learn about the planned community sharing workflow."
+description: "Status of the former multi-companion concept."
 ---
-
-Glimmer is in early development. According to the [project status](https://github.com/ALMLK1996/Glimmer-Assistant#project-status), GlimmerSoul is in progress and a community marketplace is planned. A public gallery submission channel has not been confirmed.
-
-## Prepare a companion
-
-Use the [GlimmerSoul Schema Reference](/souls/schema) to prepare a `.soul.json` file. The format and app import flow are in development. The previously listed `glimmersoul-validate` package is not available in the public npm registry.
-
-You can share your file through a public repository, a GitHub release, or your own website. Include a version and license, and check permissions for any third-party assets.
-
-## Tips for a Great Companion
-
-Follow these practices to make your companion stand out and serve users well:
-
-<CardGroup cols={2}>
-  <Card title="Write diverse multilingual greetings" icon="globe">
-    Even if your companion is niche, adding greetings in a few languages dramatically expands who can enjoy it. Prioritize languages that match your target `soul_type` — for example, `refugee` companions should cover Arabic, Dari, French, and Spanish at minimum.
-  </Card>
-  <Card title="Balance skill_weights intentionally" icon="sliders">
-    Don't set every skill weight to `1.0`. Giving your companion a clear profile — high `emotional_support` and moderate `productivity`, for instance — makes it feel cohesive and purposeful rather than generic.
-  </Card>
-  <Card title="Set clear prohibited_topics" icon="shield">
-    Use `prohibited_topics` to keep your companion focused and safe. A `child` soul should prohibit significantly more topics than a `developer` soul. Explicit topic boundaries also build user trust.
-  </Card>
-  <Card title="Test on multiple device types" icon="mobile">
-    Emotion colors render differently on OLED vs. LCD screens, and avatar images scale across a range of display sizes. Test on at least two device types — or share a pre-release build with trusted testers.
-  </Card>
-</CardGroup>
+Glimmer has moved away from the multi-companion and multi-soul system in favor of a single Light Being. See the project's [vision update](https://github.com/ALMLK1996/Glimmer-Assistant/blob/main/docs/VISION_UPDATE.md) and [changelog](https://github.com/ALMLK1996/Glimmer-Assistant/blob/main/docs/CHANGELOG.md).
+The current prototype does not provide a GlimmerSoul import or publishing workflow. References to custom companions and community publishing in these docs describe an earlier concept, not available features.
