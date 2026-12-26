@@ -1,6 +1,6 @@
 # Glimmer AI documentation
 
-This repository contains the Mintlify documentation source for the Glimmer AI Android project. Its MDX pages cover the topics in the documentation map below, including current and planned ideas.
+You can find the Mintlify documentation source for the Glimmer AI Android project in this repository. Its MDX pages cover the topics in the documentation map below, including current and planned ideas.
 
 ## Documentation map
 
