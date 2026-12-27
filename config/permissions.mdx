@@ -14,11 +14,11 @@ This Android special access allows the Light Being overlay to appear above other
 
 ### Accessibility Service
 
-The current onboarding also asks you to enable Glimmer's Accessibility Service from Android's Accessibility settings. The service is used for selected interaction and window events. Its configuration disables retrieval of window content, but accessibility events can still contain sensitive metadata. Review the system prompt and service description before enabling it.
+The current onboarding also asks you to enable Glimmer's Accessibility Service from Android's Accessibility settings. The service is configured to receive selected interaction and window events, including text-change events. Although window content retrieval is disabled, accessibility events can still contain sensitive metadata and changed or previous text, as described in the [Android documentation](https://developer.android.com/reference/android/view/accessibility/AccessibilityEvent#TYPE_VIEW_TEXT_CHANGED). The reviewed [interaction tracker](https://github.com/ALMLK1996/Glimmer-Assistant/blob/main/overlay/src/main/java/dev/glimmer/overlay/AccessibilityInteractionTracker.kt) checks event types to detect activity; the reviewed service and tracker do not read or store event text. This has not been verified in a device runtime test. Review the system prompt and service description before enabling it.
 
 ## Other permission-related features
 
-Voice controls, calendar support, SMS actions, photo tools, exact reminders, and an in-app permission audit are not available features in the current prototype. Do not use the settings paths previously described for them as instructions for this build. The project README lists these capabilities as planned.
+Voice controls, calendar support, SMS actions, photo tools, exact reminders, and an in-app permission audit are not available features in the current prototype. Do not use the settings paths previously described for them as instructions for this build. The project README lists some related capabilities as planned, but does not establish a plan for every feature listed here.
 
 The app manifest includes declared permissions, but a declaration alone does not establish that a user-facing feature or workflow is implemented.
 
