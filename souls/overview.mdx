@@ -1,79 +1,19 @@
 ---
-title: "GlimmerSoul Format: Build and Share Custom Companions"
+title: "GlimmerSoul: Current Status"
 sidebarTitle: "Overview"
-description: "Open CC0 standard for crafting AI companions — personality, skill weights, emotion colors, and multilingual greetings, all in one portable file."
+description: "The status of the former GlimmerSoul companion format in the current Android prototype."
 ---
 
-The GlimmerSoul format is an open JSON standard that lets you build, customize, and share AI companions for Glimmer — without asking anyone's permission. Whether you're crafting a companion for language learners, elderly users, gamers, or mental wellness, the GlimmerSoul spec gives you a single portable `.soul.json` file that anyone can import and use. Because it's released under CC0, there are no licenses to negotiate, no royalties to pay, and no gatekeepers — just a community of builders creating companions for each other.
+## Current direction
 
-## What a GlimmerSoul Defines
+The project's [vision update](https://github.com/ALMLK1996/Glimmer-Assistant/blob/main/docs/VISION_UPDATE.md) and [changelog](https://github.com/ALMLK1996/Glimmer-Assistant/blob/main/docs/CHANGELOG.md) describe removal of the multi-companion system in favor of one Light Being. The checked-in Android app is an early overlay prototype: after its permission checks, [MainActivity](https://github.com/ALMLK1996/Glimmer-Assistant/blob/main/app/src/main/java/dev/glimmer/ai/MainActivity.kt) starts the overlay and shows a temporary screen.
 
-A single `.soul.json` file captures everything Glimmer needs to bring a companion to life:
+## GlimmerSoul and sharing
 
-<CardGroup cols={2}>
-  <Card title="Identity" icon="id-card">
-    Companion name, short description, and a semantic version number so users always know which edition they're running.
-  </Card>
-  <Card title="Personality Parameters" icon="sliders">
-    Continuous 0.0–1.0 values for traits like **energy**, **humor**, **empathy**, **assertiveness**, **curiosity**, and **verbosity** — tuned to match your companion's character.
-  </Card>
-  <Card title="Skill Weights" icon="chart-bar">
-    Relative strengths across domains such as **productivity**, **health**, **creativity**, **education**, and **emotional support** — so Glimmer knows where your companion excels.
-  </Card>
-  <Card title="Avatar & Emotion Colors" icon="palette">
-    A reference to your companion's avatar image file plus a color map that drives the ambient glow for emotional states like calm, happy, alert, and excited.
-  </Card>
-  <Card title="Multilingual Greetings & Response Style" icon="globe">
-    Per-language greeting strings (keyed by BCP 47 code) and a freeform response-style description that shapes how your companion writes and speaks.
-  </Card>
-  <Card title="Soul Type" icon="shapes">
-    One of 13 curated types — from `mindfulness` and `developer` to `refugee` and `child` — that signals your companion's primary purpose to users browsing the community gallery.
-  </Card>
-</CardGroup>
+The reviewed source does not establish a working companion picker, GlimmerSoul import, validation, gallery, or publishing workflow. Earlier instructions on this page describing those steps and a community gallery should not be treated as current app functionality. The repository README still describes GlimmerSoul plans, so project documents are not fully consistent about its status.
 
-## Why CC0?
+The [schema reference](/souls/schema) and [publishing page](/souls/publishing) describe the historical proposals and current limitations. They are not instructions for a supported import or publishing process.
 
-The GlimmerSoul format is dedicated to the public domain under [Creative Commons CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). That means you can:
+## Future work
 
-- **Build** companions for any purpose — personal, commercial, or nonprofit
-- **Publish** your `.soul.json` anywhere: GitHub, your own website, app stores, or community forums
-- **Fork and remix** existing community souls without attribution requirements
-- **Share** freely, knowing downstream users have the same freedom you do
-
-There are no restrictions. The only requirement for listing in the official Glimmer Community Gallery is that your soul file itself carries a `"license": "CC0-1.0"` field — confirming you're passing that freedom forward.
-
-## Install a Community Companion
-
-Found a soul you'd like to try? Installing it takes under a minute.
-
-<Steps>
-  <Step title="Download the .soul.json file">
-    Grab the `.soul.json` file from the source — a GitHub release, a community forum post, or the Glimmer Community Gallery. Save it somewhere accessible on your device.
-  </Step>
-  <Step title="Open Companions settings in Glimmer">
-    In Glimmer, navigate to **Settings → Companions → Import Soul**.
-  </Step>
-  <Step title="Select the file and confirm">
-    Tap **Choose File**, select your downloaded `.soul.json`, and tap **Import**. Glimmer validates the schema automatically and shows you a preview of the companion's name, type, and personality before you confirm.
-  </Step>
-  <Step title="Start chatting">
-    Your new companion is ready to use. Select it from your companion list and say hello — it'll greet you in your device's default language if a matching greeting exists.
-  </Step>
-</Steps>
-
-<Warning>
-  Only import soul files from sources you trust. Glimmer validates that every `.soul.json` conforms to the schema, but it cannot verify the intent behind a companion's personality settings, response style, or prohibited-topics list. Treat a soul file with the same caution you'd apply to any community-created content.
-</Warning>
-
-## Next Steps
-
-Ready to build your own companion or explore the full specification?
-
-<CardGroup cols={2}>
-  <Card title="Schema Reference" icon="code" href="/souls/schema">
-    Browse every field, type, and constraint in the GlimmerSoul JSON schema, plus a complete Luna example.
-  </Card>
-  <Card title="Publishing Guide" icon="rocket" href="/souls/publishing">
-    Learn how to test, validate, host, and submit your companion to the community gallery.
-  </Card>
-</CardGroup>
+The [roadmap](https://github.com/ALMLK1996/Glimmer-Assistant/blob/main/docs/ROADMAP.md) lists further presence behavior, AI integration, and memory as unfinished. Design documents describe additional ideas, but do not by themselves establish that those systems are implemented.
