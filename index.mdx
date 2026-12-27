@@ -1,59 +1,40 @@
 ---
-title: "Glimmer AI: Your Ambient AI Companion"
+title: "Glimmer: Early Android Prototype"
 sidebarTitle: "Home"
-description: "Glimmer is a privacy-first AI companion that lives above every app on your Android phone — offering on-device intelligence, a customizable animated character, and proactive assistance in 100+ languages."
+description: "Glimmer is an early Android prototype exploring a single ambient Light Being; many assistant features remain planned."
 ---
 
-Glimmer is not just another assistant — it's a living presence that floats above your apps, understands your context, and responds with warmth and intelligence. Everything runs on your device by default, so your conversations stay entirely private. Choose from nine distinct companions, each with their own personality, then make them truly yours.
+Glimmer is an early Android prototype exploring a single ambient Light Being. It is not a released general-purpose AI assistant. The descriptions below separate current source code from planned work.
 
 <CardGroup cols={2}>
-  <Card title="Quick Start" icon="rocket" href="/quickstart">
-    Download Glimmer and meet your first companion in under five minutes.
+  <Card title="Current prototype" icon="sparkles" href="/features/ambient-intelligence">
+    The source contains a basic floating overlay, an idle animation, and permission onboarding; device behavior has not been verified on every Android version.
   </Card>
-  <Card title="Choose a Companion" icon="wand-magic-sparkles" href="/companions/overview">
-    Explore Nox, Luna, Gaia, and six more unique AI personalities.
+  <Card title="Required setup" icon="shield" href="/config/permissions">
+    The current onboarding requires both display-over-other-apps access and enabling Glimmer's Accessibility Service.
   </Card>
-  <Card title="Core Features" icon="stars" href="/features/ambient-intelligence">
-    Ambient intelligence, voice commands, task automation, and more.
+  <Card title="Project direction" icon="route" href="https://github.com/ALMLK1996/Glimmer-Assistant/blob/main/docs/VISION_UPDATE.md">
+    Conversation, model inference, companion selection, and proactive task features are not implemented in the current prototype.
   </Card>
-  <Card title="Privacy & Security" icon="shield-halved" href="/privacy/overview">
-    100% on-device AI with zero telemetry and full data control.
-  </Card>
-</CardGroup>
-
-## What makes Glimmer different?
-
-Glimmer is designed around three core principles that set it apart from every other AI assistant.
-
-<CardGroup cols={3}>
-  <Card title="Lives on Your Device" icon="microchip">
-    All AI inference runs locally using llama.cpp and ONNX Runtime. No conversation ever leaves your phone unless you explicitly opt in.
-  </Card>
-  <Card title="A Companion, Not a Chatbot" icon="heart">
-    Glimmer floats above every app as an animated character that reacts to your day — your mood, your calendar, your battery — with genuine personality.
-  </Card>
-  <Card title="Speaks Your Language" icon="globe">
-    With support for 100+ languages and dialect preservation, Glimmer is built for every human on Earth, not just English speakers.
+  <Card title="Roadmap" icon="list-check" href="https://github.com/ALMLK1996/Glimmer-Assistant/blob/main/docs/ROADMAP.md">
+    Review the project's current plans separately from what is present in the app source.
   </Card>
 </CardGroup>
+
+## What exists in the prototype
+
+- Android code for a floating Light Being overlay with a simple presence animation.
+- An onboarding screen for overlay access and the Accessibility Service.
+- Accessibility-event handling for selected interaction and window events. The service configuration disables retrieval of window content; events may still contain sensitive metadata.
+
+These points describe source code, not verified behavior on every device. Review the requested permissions before enabling them.
+
+## What is not implemented
+
+The current source does not provide conversational AI, on-device or cloud model inference, selectable companions, voice conversations, calendar or task actions, or cloud synchronization. Those are project ideas, not features available in the prototype.
 
 ## Get started
 
-<Steps>
-  <Step title="Install Glimmer">
-    Download Glimmer from the Google Play Store or build it from source. See the [Installation guide](/installation) for detailed steps.
-  </Step>
-  <Step title="Choose your companion">
-    During first launch, pick from nine built-in companions — each with a distinct personality and appearance. You can always switch later.
-  </Step>
-  <Step title="Grant permissions">
-    Glimmer asks only for the permissions it needs. Overlay permission lets your companion float above apps; microphone is optional for voice commands.
-  </Step>
-  <Step title="Start a conversation">
-    Tap your companion or say your wake word to start chatting. Glimmer will begin learning your preferences from day one.
-  </Step>
-</Steps>
+Use the [installation guide](/installation) for setup information and check the [project repository](https://github.com/ALMLK1996/Glimmer-Assistant) for current development status. The repository currently has no public app release.
 
-<Note>
-  Glimmer is currently in **alpha** (v1.0.0-alpha). Some features are still in active development. Check the [Roadmap](/introduction#roadmap) for what's coming next.
-</Note>
+The Android app's configured version is 0.1.0-alpha. This is a source configuration value, not evidence of a public release. See the [version configuration](https://github.com/ALMLK1996/Glimmer-Assistant/blob/main/app/build.gradle.kts).
