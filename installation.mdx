@@ -38,13 +38,9 @@ AI inference performance and memory figures have not been verified for the curre
 
 ## First launch
 
-For a development build, the first-launch flow is subject to change:
+The reviewed development prototype displays a permission screen for **Display over other apps** and **Accessibility**. After both are enabled, it starts the overlay service and shows a placeholder screen.
 
-1. **Grant Draw over other apps** — Android will prompt you immediately. Navigate to **Settings → Apps → Glimmer AI → Display over other apps** and toggle Allow.
-2. **Choose your companion** — pick from the nine available archetypes.
-3. **Optionally grant microphone** — enables the "Hey Glimmer" wake word and voice input.
-
-See the [Quickstart guide](/quickstart) for a full walkthrough of each step.
+The reviewed source does not show a companion-selection screen or a wake-word or voice-input setup flow. The manifest declares microphone permission, but this alone does not establish those features.
 
 ## Troubleshooting
 
