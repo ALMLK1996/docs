@@ -7,7 +7,7 @@ description: "Check Android compatibility and the permissions required by the re
 ## Quick Diagnostics Checklist
 
 - The app specifies **Android 15 (API 35)** or higher in its [build configuration](https://github.com/ALMLK1996/Glimmer-Assistant/blob/bd72864c681dfa26a8a01923f908b6af7adff480/app/build.gradle.kts).
-- If the Light Being does not appear, check both **Display over other apps** and **Accessibility** on the permissions screen. Its buttons open the corresponding Android settings. The [main activity](https://github.com/ALMLK1996/Glimmer-Assistant/blob/bd72864c681dfa26a8a01923f908b6af7adff480/app/src/main/java/dev/glimmer/ai/MainActivity.kt) rechecks both permissions when the app resumes and starts the overlay service once both are granted.
+- If the Light Being does not appear, check **Display over other apps** and **Accessibility** in Android settings. If either permission is missing, the app shows a permissions screen with buttons that open the corresponding settings. If both are granted, the app shows a temporary placeholder instead. The [main activity](https://github.com/ALMLK1996/Glimmer-Assistant/blob/bd72864c681dfa26a8a01923f908b6af7adff480/app/src/main/java/dev/glimmer/ai/MainActivity.kt) rechecks both permissions when the app resumes and starts the overlay service once both are granted.
 
 ## Common Issues
 
